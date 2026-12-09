@@ -1,0 +1,50 @@
+% decisiones.sty: cajas de decision y marcas de cambio para versiones de trabajo.
+%
+% Uso en el preambulo de un borrador:
+%   \usepackage{decisiones}
+%
+% Version con cajas y marcas (por defecto):
+%   latexmk -pdf archivo.tex
+% Version limpia, sin cajas ni marcas:
+%   latexmk -pdf -usepretex='\def\limpio{}' archivo.tex
+%
+% Macros:
+%   \decisionbox{titulo}{Que hice}{Alternativas}   caja numerada; desaparece en la version limpia
+%   \quitado{texto}   texto que sale: rojo y tachado en la version marcada, nada en la limpia
+%   \puesto{texto}    texto nuevo: verde en la version marcada, normal en la limpia
+%   \verde            cambia el color a verde hasta el final del grupo (para bloques largos)
+%
+% Las cajas son notas internas para Jean y sus asesoras; el cuerpo del paper no
+% debe referirse a ellas ni a este archivo.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{decisiones}[2026/12/09 cajas de decision y marcas de cambio]
+
+\RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage[normalem]{ulem}
+
+\definecolor{decisiontag}{HTML}{9A3412}
+
+\newif\ifshowdecisions \showdecisionstrue
+\ifdefined\limpio \showdecisionsfalse \fi
+
+\newcommand{\quitado}[1]{%
+  \ifshowdecisions\textcolor{red}{\sout{#1}}\else\ifhmode\unskip\fi\fi}
+\newcommand{\puesto}[1]{%
+  \ifshowdecisions\textcolor{green!45!black}{#1}\else#1\fi}
+\newcommand{\verde}{\ifshowdecisions\color{green!45!black}\fi}
+
+\newcounter{decisionboxcount}
+\newcommand{\decisionbox}[3]{%
+  \ifshowdecisions
+    \refstepcounter{decisionboxcount}%
+    \par\medskip
+    \begin{tcolorbox}[breakable, enhanced, colback=white, colframe=decisiontag,
+        boxrule=0.8pt, arc=1pt, left=5pt, right=5pt, top=3pt, bottom=3pt,
+        fontupper=\small, colbacktitle=decisiontag, coltitle=white,
+        title={\textsf{\textbf{DECISI\'ON \thedecisionboxcount: #1}}}]
+      \textbf{Qu\'e hice.} #2\par\smallskip
+      \textbf{Alternativas.} #3
+    \end{tcolorbox}
+    \par\medskip
+  \fi}
