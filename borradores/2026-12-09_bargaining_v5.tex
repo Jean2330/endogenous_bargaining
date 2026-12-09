@@ -1,0 +1,740 @@
+% Version 5 (2026-12-09): v4 con la seccion del entorno dinamico (tesis 3.5).
+% Con cajas y marcas (verde = texto nuevo): latexmk -pdf archivo.tex
+% Version limpia: latexmk -pdf -usepretex='\def\limpio{}' archivo.tex
+% Necesita decisiones.sty y repbib.bib en el directorio superior (o copiados al lado).
+\documentclass{article}
+\usepackage{graphicx, amsmath, amsfonts, tikz,amsthm} % Required for inserting images
+\usepackage{caption,float}
+\usepackage[style=apa, sorting=nyt]{biblatex}
+\addbibresource{../repbib.bib}
+
+\usepackage{appendix}
+\usepackage{decisiones}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{remark}{Remark}[section]
+\theoremstyle{plain}
+\newcommand{\partder}[2]{\dfrac{\partial {#1}}{\partial {#2}}}
+\newcommand{\partders}[2]{\dfrac{\partial^2 {#1}}{\partial {#2}^2}}
+\newcommand{\abs}[1]{\left| {#1} \right|}
+\newcommand{\paren}[1]{\left( {#1} \right)}
+\newcommand{\E}[1]{E\left[ {#1} \right]}
+\newcommand{\Var}[1]{\text{Var}\left[ {#1} \right]}
+\newcommand{\grad}[1]{\text{grad}\left[ {#1} \right]}
+\newcommand{\var}[1]{\text{Var}\left( {#1} \right)}
+\newcommand{\norm}[1]{\left| \left | {#1} \right| \right|}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dyx}{\dfrac{d y}{d x}}
+\newcommand{\der}[2]{\dfrac{d {#1}}{d {#2}}}
+\newcommand{\inner}[2]{\langle {#1},{#2}}
+\newcommand{\Lag}{\mathcal{L}}
+\newcommand{\asto}{\overset{as}{\to}}
+\newcommand{\pto}{\overset{p}{\to}}
+\newcommand{\dto}{\overset{d}{\to}}
+\newcommand{\Bx}{B_{\varepsilon}(x)}
+\newcommand{\plim}{\mathop{\text{plim}}\limits}
+\newcommand{\argmax}{\mathop{\text{argmax}}\limits}
+\newcommand{\ubar}[1]{\text{\b{$#1$}}}
+
+\title{bargaining power\\ \large Draft of 2026-12-09, version 5}
+\author{}
+\date{Last modification: \today}
+
+\begin{document}
+
+\maketitle
+
+\decisionbox{Sin resumen ni introducción}{%
+Quité el resumen y la introducción de la versión 1, como pediste. El paper abre ahora directamente en el modelo, así que la primera página tiene que orientar al lector por sí sola.}{%
+(a) Volver a ponerlos cuando se decida el tratamiento de la literatura.}
+
+\decisionbox{El modelo sin subsecciones, como los clásicos}{%
+Quité las dos subsecciones. La sección del modelo corre de seguido: jugadores, tecnología y contrato, riqueza, responsabilidad limitada y opciones de salida, y luego las cinco etapas del timing, la regla de negociación y la observación sobre renegociación. Holmström-Milgrom (1987), Spear-Srivastava (1987), Thomas-Worrall (1990) y Battaglini (2005) hacen lo mismo. La lista numerada del timing y la observación sobre renegociación son los únicos bloques que cortan la prosa. Las referencias a la subsección de la riqueza y del timing apuntan ahora a la sección del modelo.}{%
+(a) Volver a dos subsecciones (v3). (b) Una sola subsección Preliminaries y el timing como párrafo final.}
+
+\section{The Model}\label{sec:model}\label{subsec:setup}\label{subsec:state}\label{subsec:timing}
+
+\decisionbox{Un párrafo en lenguaje llano abre el modelo}{%
+El primer párrafo cuenta un periodo sin símbolos ni términos técnicos: se acuerda el pago, el agente trabaja, se realiza el producto y se le paga. Así el lector sabe de qué trata el modelo desde la primera frase, sin que el párrafo use nada que no se haya dicho. Incluye lo esencial del riesgo moral: el principal observa el producto y no el esfuerzo.}{%
+(a) Quitarlo y dejar solo el timing numerado al final. (b) Añadir una línea de tiempo dibujada, en blanco y negro, junto a la lista del timing.}
+
+{\verde Time is discrete, indexed by $t = 0,1,2,\dots$. A risk-neutral principal (he) and a risk-averse agent (she) interact in every period. In each period they first agree on how the agent will be paid, then the agent exerts effort, and then output is realized and she is paid. The principal observes output but not effort.\par}
+
+Effort $a_t \in \mathbb{R}_+$ produces stochastic output according to
+\[
+y_t = \theta a_t + \sigma \varepsilon_t, \qquad \varepsilon_t \sim \mathcal{N}(0,1),
+\]
+where $\varepsilon_t$ is an i.i.d.\ production shock, $\theta > 0$ is productivity, and $\sigma > 0$ is output volatility. Effort costs the agent $c(a_t) = \frac{k}{2}a_t^2$ with $k > 0$ (the quadratic effort cost standard in CARA-normal moral hazard models).
+
+The agent has CARA utility $u(w) = -\exp(-\gamma w)$ with risk aversion $\gamma > 0$, evaluated at her wage net of the cost of effort. The principal is risk neutral and he maximizes expected profit $\Pi = \mathbb{E}[y - w]$. Both parties discount future payoffs at rate $\rho \in (0,1)$.
+
+\textcite{holmstrom1987} show that with CARA preferences and normally distributed output, optimal contracts are linear in output. We therefore restrict attention to contracts of the form
+\[
+w_t = \alpha_t + \beta_t y_t,
+\]
+where $\alpha_t \in \mathbb{R}$ is the fixed payment and $\beta_t \in [0,1]$ is the performance-based slope (also called the sharing rule, or piece rate, in the literature). The pair $(\alpha_t,\beta_t)$ is the contract of period $t$: it is agreed before the agent chooses effort and applies to that period only. Under this contract, the agent's certainty equivalent, measured in monetary units, is
+\[
+\text{CE}_t = \alpha_t + \beta_t \theta a_t - \frac{\gamma}{2}\beta_t^2 \sigma^2 - \frac{k}{2}a_t^2,
+\]
+and the principal's expected payoff, also in monetary units, is
+\[
+\Pi_t = (1-\beta_t)\theta a_t - \alpha_t.
+\]
+Because CARA utility admits a monetary certainty equivalent representation, the agent's payoff and the principal's profit are expressed in the same units and can be added directly. Total surplus is therefore
+\[
+S_t = \text{CE}_t + \Pi_t = \theta a_t - \frac{\gamma}{2}\beta_t^2 \sigma^2 - \frac{k}{2}a_t^2.
+\]
+The fixed payment $\alpha_t$ is a pure transfer: it increases the agent's certainty equivalent by one unit and decreases the principal's profit by one unit, leaving total surplus unchanged.
+
+{\verde Let $W_t$ denote the agent's accumulated wealth at the start of period $t$, which both parties observe.\par}
+
+The limited liability constraint requires that the agent's wage never falls below a minimum level that depends on $W_t$. We define this minimum level as
+\[
+\underline{w}_t = \overline{w} - \gamma_w W_t,
+\]
+where $\overline{w}$ is a baseline minimum wage and $\gamma_w \geq 0$ governs how the constraint relaxes with wealth. When $\gamma_w = 0$, limited liability is exogenous with a constant floor $\overline{w}$. When $\gamma_w > 0$, wealthier agents face less stringent constraints, consistent with wealth serving as collateral or commitment capacity.
+
+To ensure $w_t \geq \underline{w}_t$ holds for all output realizations under the linear contract $w_t = \alpha_t + \beta_t y_t$, we evaluate the constraint at the minimum possible output $\underline{y}$, the worst output realization the agent can produce. Because $y_t = \theta a_t + \sigma \varepsilon_t$ with $\varepsilon_t \sim \mathcal{N}(0,1)$ has unbounded support, $\underline{y}$ stands for a sufficiently adverse tail realization rather than a true infimum.
+
+We treat $\underline{y}$ as an exogenous constant, a fixed worst-case output level that does not move with the contract: if it were instead a fixed quantile of the output distribution, it would shift with $a_t^*=\beta_t\theta/k$ and hence with $\beta_t$, and the constraint would no longer be linear in $(\alpha_t,\beta_t)$. It is negative in any calibration where expected output is not large relative to volatility. This is also what gives the constraint economic content: if $\underline{y}$ were nonnegative, the required fixed payment $\underline{w}_t - \beta_t \underline{y}$ would fall at or below $\underline{w}_t$ itself, and limited liability would rarely bind.
+
+This gives $\alpha_t + \beta_t \underline{y} \geq \underline{w}_t$, or equivalently
+\[
+\alpha_t \geq \underline{w}_t - \beta_t \underline{y}.
+\]
+
+{\verde Each party has an exogenous outside option, the payoff available if negotiations break down permanently: $\overline{\Pi}$ for the principal and $\overline{\text{CE}}$ for the agent.\par}
+
+\decisionbox{Timing en cinco etapas numeradas}{%
+El timing es una lista numerada de cinco etapas: estado observado, negociación y firma, esfuerzo, producto y pago, actualización de la riqueza. Las llamo etapas y no $t=0$ para que no choquen con el índice de periodo (el lector de la tesina tropezó con el timing). Añadí que el contrato dura un periodo y que lo único que enlaza periodos es la riqueza. La observación sobre renegociación queda justo después, que es donde se usa el orden de las etapas 2 y 3.}{%
+(a) Dibujar la línea de tiempo como figura en blanco y negro además de la lista. (b) Quitar la etapa 5 mientras no haya sección dinámica.}
+
+{\verde Each period has five stages, in this order.
+\begin{enumerate}
+\item Both parties observe the agent's wealth $W_t$.
+\item The parties bargain over the contract $(\alpha_t,\beta_t)$ and sign it.
+\item The agent chooses effort $a_t$, which the principal does not observe.
+\item Output $y_t$ is realized and observed by both parties, and the agent is paid $w_t=\alpha_t+\beta_t y_t$.
+\item The agent's wealth is updated with the period's wage and effort cost, which gives the state $W_{t+1}$ of the next period.
+\end{enumerate}
+The contract of period $t$ lasts one period. In stage 2 of period $t+1$ the parties bargain a new contract, so the only variable that links one period to the next is the agent's wealth.\par}
+
+\decisionbox{La regla de negociación pertenece al modelo}{%
+La regla de reparto (Nash con peso $\delta$ para la agente y desacuerdos $\overline{\Pi}$ y $\overline{\text{CE}}$) se enuncia aquí, en el modelo, y la sección de Nash ya no vuelve a definir $\delta$. El problema formal y el conjunto factible siguen en la sección de Nash.}{%
+(a) Dejar la regla solo en la sección de Nash. (b) Mover también el conjunto factible al modelo.}
+
+{\verde In stage 2 the parties choose the contract by asymmetric Nash bargaining. The agent's bargaining weight is the exogenous parameter $\delta \in (0,1)$ and the principal's is $1-\delta$. The contract maximizes the product of each party's gain over its outside option, $[\Pi_t - \overline{\Pi}]^{1-\delta}[\text{CE}_t - \overline{\text{CE}}]^{\delta}$, among the contracts that satisfy limited liability and give each party at least its outside option.\par}
+
+
+\decisionbox{Etapa 5 sin fórmula}{%
+Decidiste dejar la etapa 5 sin la ley de movimiento: el texto dice que la riqueza se actualiza con el salario y el costo de esfuerzo del periodo, y no fija la fórmula ni la depreciación. Quedó fuera la frase the agent consumes nothing''.}{%
+(a) Escribir la fórmula con depreciación cuando haya sección dinámica. (b) Quitar la etapa 5.}
+
+\begin{remark}[Why timing rules out interim renegotiation]\label{rem:renegotiation}
+The contract is agreed before effort is chosen and is not revisited until output is realized. Suppose instead that the principal and agent could renegotiate after effort $a_t$ is sunk but before $y_t$ is realized. At that point they would have a common interest in replacing $\beta_t$ with full insurance, $\beta_t=0$: once effort is already incurred, exposing the agent to residual output risk serves no further purpose and only destroys surplus. Anticipating this renegotiation, the agent would choose effort as if $\beta_t=0$ from the outset, and the incentive slope agreed in stage 2 would have no bite \parencite{ohlendorf2008}. Restricting renegotiation to occur only between periods, once output is realized and the period's payoffs are settled, is what keeps $\beta_t$ effective as an incentive instrument within period $t$.
+\end{remark}
+
+\section{Efficient contracting benchmarks}\label{sec:benchmarks}
+%=======================================
+\subsection{Symmetric information benchmark}\label{subsec:symmetric}
+%=======================================
+
+We first characterize optimal effort and payoffs when the principal observes effort directly, so no incentive constraint is required. The principal specifies $a_t$ directly in the contract and chooses it to maximize total surplus under symmetric information:
+\[
+\max_{a_t} S_t(a_t) = \theta a_t - \frac{\gamma}{2}\beta_t^2 \sigma^2 - \frac{k}{2}a_t^2.
+\]
+The first-order condition with respect to $a_t$ is
+\[
+\theta - k a_t = 0 \quad \implies \quad a_t^{\text{FB}} = \frac{\theta}{k}.
+\]
+This is the first-best effort level. It is determined solely by the ratio of productivity to the cost parameter and is independent of the incentive slope $\beta_t$: since effort is contractible, the principal can implement $a_t^{\text{FB}}$ with any value of $\beta_t$, adjusting $\alpha_t$ to achieve any desired division of surplus.
+
+The efficient risk-sharing arrangement minimizes the agent's risk premium, given by $\frac{\gamma}{2}\beta_t^2\sigma^2$, for a given expected transfer. Since the agent is risk-averse and the principal is risk-neutral, it follows that the principal should bear all output risk. This is a consequence of the difference in risk attitudes: any residual output risk borne by the agent reduces total surplus without improving incentives under symmetric information. The efficient arrangement therefore sets $\beta_t = 0$, so that the general contract $w_t = \alpha_t + \beta_t y_t$ reduces to a fixed wage:
+\[
+w_t = \alpha_t \quad (\text{no performance pay}).
+\]
+With first-best effort $a_t^{\text{FB}} = \theta/k$ and full insurance $\beta_t = 0$, total surplus is
+\[
+S^{\text{FB}} = \theta \left(\frac{\theta}{k}\right) - \frac{k}{2}\left(\frac{\theta}{k}\right)^2 = \frac{\theta^2}{2k}.
+\]
+The agent's certainty equivalent is $\text{CE}_t = \alpha_t - \theta^2/(2k)$ and the principal's expected payoff is $\Pi_t = \theta^2/k - \alpha_t$. The fixed payment $\alpha_t$ can be adjusted to achieve any division of $S^{\text{FB}}$ between the parties.
+
+Under symmetric information, the optimal arrangement achieves first-best effort $a_t^{\text{FB}} = \theta/k$, full insurance $\beta_t = 0$, and maximum total surplus $S^{\text{FB}} = \theta^2/(2k)$.
+
+%=======================================
+\subsection{Asymmetric information: moral hazard}\label{subsec:moral_hazard}
+%=======================================
+
+We now assume the principal observes only output $y_t$, not effort $a_t$. The agent chooses effort to maximize the certainty equivalent given the contract, subject to the IC constraint:
+\[
+a_t \in \arg\max_{a} \left[\alpha_t + \beta_t \theta a - \frac{\gamma}{2}\beta_t^2 \sigma^2 - \frac{k}{2}a^2\right].
+\]
+
+In general moral hazard problems, replacing the agent's incentive compatibility constraint, $a \in \arg\max_a \mathbb{E}[v(w,a)]$, with the first-order condition of that problem is called the first-order approach, and it is only valid under
+additional regularity conditions on the family of conditional output distributions $F(y\mid a)$, since the agent's objective need not be concave in $a$ in general \parencite{mirrlees1999}. \textcite{rogerson1985} gives sufficient conditions, the monotone likelihood ratio condition together with the convexity of the distribution function condition (MLRC and CDFC), and \textcite{jewitt1988} provides an alternative, less restrictive set of conditions. \\
+Under the CARA-normal-quadratic specification (the same structure used by \textcite{holmstrom1987}), output enters only through a linear shift in the mean of a normal distribution, $y = \theta a + \sigma\varepsilon$, and the cost of effort is quadratic. For any fixed contract $(\alpha,\beta)$, the agent's certainty equivalent
+\[
+\alpha + \beta\theta a - \frac{\gamma}{2}\beta^2\sigma^2 - \frac{k}{2}a^2
+\]
+is a strictly concave, twice differentiable function of $a$ alone, since its second derivative is $-k < 0$ for all $a$. The first-order condition $a_t^*(\beta_t) = \beta_t\theta/k$ is therefore both necessary and globally sufficient for the agent's problem, with no need to impose MLRC, CDFC, or any other condition on a family of output distributions. Incentive compatibility reduces to this single substitution throughout the paper. We flag this explicitly because it is the point in the model where the general moral hazard literature usually requires the most care, and it is worth being clear about exactly why that care is unnecessary here.
+
+The first-order condition yields
+\[
+a_t^*(\beta_t) = \frac{\theta}{k}\beta_t .
+\]
+
+Effort is now endogenous to the incentive slope. To induce higher effort, the principal must increase $\beta_t$, which exposes the agent to more risk. Note also that effort is increasing in $\beta_t$: a steeper performance-based slope induces greater effort, but at the cost of more risk borne by the agent. Substituting optimal effort into payoffs gives
+\[
+\text{CE}_t(\alpha_t, \beta_t) = \alpha_t + \left(\frac{ \theta^2}{2k} - \frac{\gamma \sigma^2}{2} \right)\beta^2_t=: \alpha_t + C(\beta_t)
+\]
+and
+\[
+\Pi_t(\alpha_t, \beta_t) = \dfrac{\theta^2}{k}(1-\beta_t)\beta_t - \alpha_t =: D(\beta_t) - \alpha_t,
+\]
+where $C(\beta_t)$ and $D(\beta_t)$ capture the net effects of the slope on each party's payoff, excluding the fixed payment. Keeping them as named functions, rather than substituting their closed forms everywhere, is what lets every benchmark and the Nash bargaining problem below reuse the same two objects instead of re-deriving them term by term.
+
+Total surplus under moral hazard is
+\[
+S(\beta_t) = C(\beta_t) + D(\beta_t) = \frac{\beta_t \theta^2}{k} - \frac{\beta_t^2 \theta^2}{2k} - \frac{\gamma}{2}\beta_t^2 \sigma^2.
+\]
+
+\decisionbox{Se corta la discusión de la segunda raíz de $S$ (S4)}{%
+Quité la factorización de $S(\beta_t)$, su segunda raíz y la discusión de cuándo $2\beta^{\text{eff}}<1$ (unas 15 líneas de álgebra más una interpretación), porque ninguna parte posterior del paper las usa. Agregué la frase de concavidad de $S$, que sí se usa (unicidad de $\beta^{\text{eff}}$).}{%
+(a) Reponer solo la interpretación en una frase, si interesa decir que algunos $\beta$ dan excedente negativo. (b) Reponer todo.}
+
+The efficient slope maximizes $S(\beta_t)$. The first-order condition is
+\[
+\frac{\theta^2}{k} - \frac{\theta^2}{k} \beta_t - \gamma \sigma^2 \beta_t = 0,
+\]
+yielding
+\[
+\beta^{\text{eff}} = \frac{\theta^2/k}{\gamma \sigma^2 + \theta^2/k} \in (0,1).
+\]
+
+This reflects the standard trade-off between incentive provision and risk sharing. Note that $\beta^{\text{eff}} < 1$: some insurance is sacrificed to provide incentives.
+
+{\verde The surplus function is strictly concave, since $S''(\beta_t)=-(\theta^2/k+\gamma\sigma^2)<0$, so $\beta^{\text{eff}}$ is its unique maximizer.\par}
+
+With $\beta_t = \beta^{\text{eff}}$, induced effort is
+\[
+a^{\text{eff}} = \frac{\beta^{\text{eff}} \theta}{k} = \frac{\theta^2/k}{\gamma \sigma^2 + \theta^2/k} \left(\frac{\theta}{k}\right) = \frac{\theta^3/k}{\gamma k \sigma^2 + \theta^2} < a^{\text{FB}} = \frac{\theta}{k}.
+\]
+
+Effort is strictly below the first-best level, reflecting the trade-off between incentives and risk sharing.
+
+Total surplus under the efficient contract is
+\[
+S^{\text{eff}} = S(\beta^{\text{eff}}) = \frac{\theta^2}{2k} \beta^{\text{eff}}.
+\]
+
+The efficiency loss relative to symmetric information is
+\[
+S^{\text{FB}} - S^{\text{eff}} = \frac{\gamma \sigma^2}{2}\beta^{\text{eff}} > 0.
+\]
+
+This loss admits two interpretations. The agent bears risk that the risk-neutral principal could absorb at no cost, and effort falls below the first-best level, reducing productive efficiency. Both effects are direct consequences of the incentive constraint. As risk aversion $\gamma$ or volatility $\sigma^2$ increases, $\beta^{\text{eff}}$ decreases, effort falls further below first-best, and the efficiency loss grows. The optimal slope $\beta^{\text{eff}} \in (0,1)$ is strictly interior, induced effort satisfies $a^{\text{eff}} < a^{\text{FB}}$, and the efficiency loss $S^{\text{FB}} - S^{\text{eff}} > 0$ is positive whenever $\gamma\sigma^2 > 0$. Figure \ref{fig:surplus_curve} illustrates the surplus function and the efficiency loss.
+
+The fixed payment $\alpha_t$ remains a free variable that can be adjusted to split surplus $S^{\text{eff}}$ between the parties without affecting efficiency.
+
+\begin{figure}[H]
+\centering
+\caption{Total surplus $S(\beta_t)$ as a function of the incentive slope under moral hazard. The curve peaks at $\beta^{\text{eff}} \in (0,1)$; the gap to $S^{\text{FB}}$ is the efficiency loss from the risk-incentive trade-off.}
+\begin{tikzpicture}[scale=1.25]
+    \draw[->] (-0.3,0) -- (5.5,0) node[right] {Slope $\beta_t$};
+    \draw[->] (0,-0.4) -- (0,4.2) node[above] {Total surplus $S(\beta_t)$};
+    \draw[very thick, black, domain=0:4.8, smooth, variable=\x, samples=80]
+        plot ({\x}, {6*(\x/4.8) - 3.75*(\x/4.8)^2});
+    \draw[dashed, black] (3.84,0) -- (3.84,2.4);
+    \node[below] at (3.84,-0.1) {$\beta^{\text{eff}}$};
+    \draw[dashed, black] (4.8,0) -- (4.8,2.25);
+    \node[below] at (4.8,-0.1) {$1$};
+    \node[below] at (0,-0.1) {$0$};
+    \draw[dashed, gray] (0,2.4) -- (3.84,2.4);
+    \node[left] at (0,2.4) {$S^{\text{eff}}$};
+    \draw[dashed, gray, thick] (0,3.0) -- (5.2,3.0);
+    \node[left] at (0,3.0) {$S^{\text{FB}}$};
+    \draw[thick, black] (4.9,2.4) -- (4.9,3.0);
+    \draw[thick, black] (4.75,2.4) -- (4.9,2.4);
+    \draw[thick, black] (4.75,3.0) -- (4.9,3.0);
+    \node[right, font=\small, align=left] at (5.0, 2.7) {Efficiency\\loss};
+    \filldraw[black] (3.84,2.4) circle (2pt);
+    \node[right, font=\small] at (0.8,1.9) {$S(\beta_t)$};
+\end{tikzpicture}
+\label{fig:surplus_curve}
+\end{figure}
+\vspace{-0.1cm}
+
+%=======================================
+\decisionbox{El principal diseñador, comprimido (Q2)}{%
+Sustituí las tres páginas del Lagrangiano por un párrafo: como $\alpha_t$ mueve una unidad de pago entre las partes, la restricción de participación del agente ata y el problema del principal es maximizar $S(\beta)-\overline{\text{CE}}$, de donde salen $\beta^{\text{eff}}$, $\alpha^{\text{PD}}$ y $\Pi^{\text{PD}}$. Se conserva la condición de implementabilidad. Se pierde el cálculo explícito del multiplicador ($\mu=1$) y de $S'$ y $S''$ término a término.}{%
+(a) Reponer la subsección completa en un apéndice. (b) Dejarla en el cuerpo como estaba. (c) Quitarla y mencionar el límite $\delta\to0$ solo en la subsección~\ref{subsec:slack}.}
+
+\subsection{Principal as designer}\label{subsec:variante_B}
+
+{\verde
+Suppose the principal designs the contract alone, subject only to the agent's participation constraint $\text{CE}_t\ge\overline{\text{CE}}$. This is the optimal contracting environment of \textcite{holmstrom1979} and \textcite{holmstrom1987}, and Section~\ref{subsec:slack} shows that it is the limit $\delta\to0$ of Nash bargaining. Since each unit of $\alpha_t$ moves one unit of payoff from the principal to the agent, any slack in the participation constraint can be removed by lowering $\alpha_t$, which raises $\Pi_t$ one for one. The constraint therefore binds, $\alpha_t=\overline{\text{CE}}-C(\beta_t)$, and the principal's payoff becomes $D(\beta_t)+C(\beta_t)-\overline{\text{CE}}=S(\beta_t)-\overline{\text{CE}}$. He maximizes it at $\beta^{\text{eff}}$, so the contract is
+\[
+\beta=\beta^{\text{eff}},\qquad \alpha_t^{\text{PD}}=\overline{\text{CE}}-C(\beta^{\text{eff}}),\qquad \Pi_t^{\text{PD}}=S^{\text{eff}}-\overline{\text{CE}},
+\]
+and the principal keeps all the surplus above the agent's reservation value. The contract can be implemented when $\Pi_t^{\text{PD}}\ge\overline{\Pi}$, that is, when $S^{\text{eff}}\ge\overline{\Pi}+\overline{\text{CE}}$. If this fails, no contract is implementable and the relationship does not form.
+}
+
+\decisionbox{La negociación de Nash en cinco subsecciones (S6)}{%
+``Case 1'' y ``Case 2'' pasan a ser el régimen holgado y el restringido, el umbral $\overline{W}$ tiene subsección propia y el resultado principal y el bienestar también. La prueba de que la restricción ata para $W_t<\overline{W}$ queda como párrafo y no la convertí en lema. El párrafo de apertura ya no repite los benchmarks.}{%
+(a) Dejar ``Case 1'' y ``Case 2'' como encabezados de párrafo. (b) Convertir la prueba de que la restricción ata en un lema. (c) Fusionar umbral y régimen holgado.}
+
+\section{Nash bargaining with limited liability}\label{subsec:nash}
+
+{\verde
+We now solve the bargaining problem of Section~\ref{subsec:state}. Its solution nests the principal-as-designer benchmark as the limit $\delta\to0$ and, because the wage floor depends on wealth, lets the split respond to the agent's accumulated wealth, which is the object of interest of the paper.
+}
+
+The agent's problem is governed by three standard constraints: incentive compatibility (IC), which ensures optimal effort choice; individual rationality (IR), which guarantees participation; and limited liability (LL), introduced in Section~\ref{subsec:state}. The Nash bargaining problem is
+\[
+\max_{(\alpha_t,\,\beta_t)\,\in\,\Gamma(W_t)} [\Pi_t - \overline{\Pi}]^{1-\delta} [\text{CE}_t - \overline{\text{CE}}]^{\delta},
+\]
+where the feasible set is
+\[
+\Gamma(W_t) = \left\{(\alpha_t,\beta_t)\;\middle|\;
+\begin{array}{l}
+\underbrace{a_t^* = \dfrac{\theta}{k}\beta_t}_{\text{incentive compatibility (IC)}},\\[14pt]
+\underbrace{\alpha_t \geq \underline{w}_t - \beta_t\,\underline{y}}_{\text{limited liability (LL)}},\\[14pt]
+\underbrace{\Pi_t \geq \overline{\Pi},\;\text{CE}_t \geq \overline{\text{CE}}}_{\text{individual rationality (IR)}}
+\end{array}
+\right\}.
+\]
+The incentive compatibility constraint is already embedded in $\Pi_t$ and $\text{CE}_t$, which are written with optimal effort $a_t^* = \beta_t\theta/k$ substituted in. The individual rationality constraints are implicit in the domain of the Nash product, which is only defined when both parties weakly prefer agreement to disagreement. The substantive constraint is therefore limited liability, whose status determines the structure of the solution.
+
+\subsection{Slack regime: the fixed payment divides surplus}\label{subsec:slack}
+
+When limited liability is slack, transfers are unconstrained and $\alpha_t$ can be adjusted freely without affecting $\beta_t$ or total surplus. Since $\alpha_t$ enters $\text{CE}_t$ with coefficient $+1$ and $\Pi_t$ with coefficient $-1$, moving $\alpha_t$ by one unit transfers exactly one unit of surplus from the principal to the agent. The Pareto frontier in $(\Pi_t, \text{CE}_t)$ space is therefore a straight line with slope $-1$: any surplus division is achievable by adjusting $\alpha_t$ while keeping $\beta_t = \beta^{\text{eff}}$ fixed.
+
+The first-order condition of the Nash product with respect to $\alpha_t$ gives
+\[
+\frac{1-\delta}{\Pi_t - \overline{\Pi}} = \frac{\delta}{\text{CE}_t - \overline{\text{CE}}}.
+\]
+Cross-multiplying and writing $\Sigma_t := (\text{CE}_t - \overline{\text{CE}}) + (\Pi_t - \overline{\Pi}) = S_t - \overline{\text{CE}} - \overline{\Pi}$ for the surplus net of both outside options, this implies
+\[
+(1-\delta)(\text{CE}_t - \overline{\text{CE}}) = \delta(\Pi_t - \overline{\Pi}),
+\]
+so that $\text{CE}_t - \overline{\text{CE}} = \delta \Sigma_t$ and $\Pi_t - \overline{\Pi} = (1-\delta)\Sigma_t$. Thus, the surplus split satisfies
+\[
+\frac{\text{CE}_t - \overline{\text{CE}}}{\Sigma_t} = \delta, \qquad \frac{\Pi_t - \overline{\Pi}}{\Sigma_t} = 1 - \delta,
+\]
+where each party receives exactly its Nash weight times the surplus net of outside options.
+
+Since $\alpha_t$ can be freely adjusted to split surplus, the Nash solution chooses $\beta_t = \beta^{\text{eff}}$ to maximize $S_t$ (and hence $\Sigma_t$, which differs from $S_t$ by a constant), then sets $\alpha_t$ to deliver the agent a share $\delta$ of the net surplus. Specifically,
+\[
+\alpha_t^* = \overline{\text{CE}} - C(\beta^{\text{eff}}) + \delta\left[S^{\text{eff}} - \overline{\text{CE}} - \overline{\Pi}\right].
+\]
+This requires $S^{\text{eff}} > \overline{\text{CE}} + \overline{\Pi}$, the implementability condition of Section \ref{subsec:variante_B} (strict here, since the Nash product vanishes otherwise). As $\delta \to 0$, $\alpha_t^* \to \overline{\text{CE}} - C(\beta^{\text{eff}}) = \alpha_t^{\text{PD}}$ and $\Pi_t \to \overline{\Pi} + \Sigma_t = S^{\text{eff}} - \overline{\text{CE}} = \Pi_t^{\text{PD}}$, which is the sense in which the principal-as-designer benchmark is the limit $\delta \to 0$ of the Nash solution.
+
+This result is worth examining because, when limited liability is slack, realized bargaining power coincides exactly with the exogenous Nash parameter:
+\[
+\lambda_t := \frac{\text{CE}_t - \overline{\text{CE}}}{\Sigma_t} = \delta.
+\]
+The agent's share of surplus is pinned down by $\delta$ alone, regardless of wealth, history, or the level of output volatility. Bargaining power is truly exogenous in this regime: the linear frontier means that redistribution is costless, and the Nash solution simply picks the point on that line corresponding to weight $\delta$. This is the property that breaks down when limited liability binds: Section~\ref{subsec:binding} shows that once transfers are constrained, $\beta_t$ becomes the only instrument left to redistribute surplus, the frontier curves, and $\lambda_t$ departs from $\delta$ in a way that depends on wealth $W_t$, the paper's central object of interest from here on.
+
+\subsection{The wealth threshold}\label{subsec:threshold}
+
+The slack-regime solution is self-consistent only as long as $\alpha_t^*$ itself satisfies limited liability, $\alpha_t^* \geq \underline{w}_t - \beta^{\text{eff}}\underline{y}$. Since $\alpha_t^*$ is a constant, fixed by $\beta^{\text{eff}}$ and the outside options, while $\underline{w}_t = \overline{w} - \gamma_w W_t$ falls as $W_t$ rises, this inequality holds for high wealth and fails for low wealth: it defines a wealth threshold $\overline{W}$, the level at which it holds with equality,
+\[
+\overline{w} - \gamma_w \overline{W} = \alpha_t^* + \beta^{\text{eff}}\underline{y} \quad \Longleftrightarrow \quad \overline{W} = \frac{\overline{w} - \alpha_t^* - \beta^{\text{eff}}\underline{y}}{\gamma_w} \qquad (\gamma_w > 0).
+\]
+For $W_t \geq \overline{W}$, the slack regime applies exactly as derived in Section~\ref{subsec:slack}. For $W_t < \overline{W}$, the unconstrained $\alpha_t^*$ would violate limited liability, so the constraint instead pins $\alpha_t$ at its floor and $\beta_t$ must depart from $\beta^{\text{eff}}$ to satisfy the Nash first-order condition, the case developed next. (When $\gamma_w = 0$, $\underline{w}_t = \overline{w}$ is constant across $W_t$, so there is no threshold: the same case holds at every wealth level.)
+
+To see that the constraint must bind for $W_t < \overline{W}$, suppose a maximizer $(\alpha_t,\beta_t)$ of the Nash product had $\alpha_t > \underline{w}_t - \beta_t\underline{y}$. Then it is an interior maximizer, and both partial first-order conditions hold. The condition in $\alpha_t$ is the one derived above, $(1-\delta)/(\Pi_t-\overline\Pi) = \delta/(\text{CE}_t-\overline{\text{CE}}) = 1/\Sigma_t$. Using it, the condition in $\beta_t$ at fixed $\alpha_t$, where $\Pi_t = D(\beta_t)-\alpha_t$ and $\text{CE}_t = \alpha_t + C(\beta_t)$, reads $[D'(\beta_t)+C'(\beta_t)]/\Sigma_t = S'(\beta_t)/\Sigma_t = 0$, so $\beta_t = \beta^{\text{eff}}$ and, by the split, $\alpha_t = \alpha_t^*$. But for $W_t < \overline{W}$ this $\alpha_t^*$ violates limited liability, a contradiction. Hence, whenever a maximizer exists, limited liability binds at it.
+
+\decisionbox{La Proposición de concavidad: enunciado primero (Q3)}{%
+Enuncio la Proposición~\ref{prop:frontier_concavity} con su intuición y mando el cálculo de $M$ y de los signos al Apéndice~\ref{app:concavity}. La proposición se cita dos veces en la prueba del Lema~\ref{lem:beta_bounds} (apéndice), como condición suficiente para la unicidad de la solución de Nash, y el texto original aclara que esa implicación no se verifica; el cuerpo solo aprovecha la intuición de que redistribuir es costoso. Añadí una frase que dice dónde se usa.}{%
+(a) Bajarla a corolario o al apéndice entera. (b) Dejar el cálculo en el cuerpo, como estaba. (c) Quitarla si no sirve a ningún resultado.}
+
+\subsection{Binding regime: the slope has two jobs}\label{subsec:binding}
+
+When the limited liability constraint binds, $\alpha_t = \underline{w}_t - \beta_t \underline{y}$ and the fixed payment is no longer free: it is pinned by the constraint. Payoffs become functions of $\beta_t$ alone:
+\[
+\Pi_t(\beta_t) = D(\beta_t) + \beta_t \underline{y} - \underline{w}_t, \qquad \text{CE}_t(\beta_t) = C(\beta_t) - \beta_t \underline{y} + \underline{w}_t.
+\]
+
+{\verde Since the fixed payment is now pinned by the constraint, moving along the Pareto frontier means changing $\beta_t$, which changes total surplus. Write $\nu:=\theta^2/k$ and $\kappa:=\gamma\sigma^2$ for brevity. The next result describes the curvature of the frontier.\par}
+
+\begin{proposition}[Concavity of the binding-regime Pareto frontier]\label{prop:frontier_concavity}
+If $\theta^2/k \ge \gamma\sigma^2$, the constrained Pareto frontier is strictly concave, $d^2\text{CE}_t/d\Pi_t^2 < 0$, at every $\beta \in (0,1)$ with $\Pi_t'(\beta)<0$, that is, for $\beta > (\nu+\underline{y})/(2\nu)$; this segment contains the equilibrium slope $\beta^*(W)$, with no further restriction. If $\theta^2/k < \gamma\sigma^2$, strict concavity at the equilibrium slope $\beta^*(W)$ holds whenever (i) $|\underline{y}|(\nu+\kappa) > \nu(\kappa-\nu)$ and (ii) $\beta^*(W) < |\underline{y}|/(\kappa-\nu)$.
+\end{proposition}
+
+Economically, this means that redistributing surplus in the binding regime is costly: changing $\beta_t$ to give more to the agent necessarily reduces total surplus, because $\beta_t$ is being asked to perform two tasks simultaneously, providing incentives and transferring resources, and it is not efficient at either task when pulled away from $\beta^{\text{eff}}$. {\verde The proof is in Appendix~\ref{app:concavity}, and Appendix~\ref{app:beta_bounds} uses the proposition as a sufficient condition for uniqueness of the Nash solution.}
+
+The Nash bargaining problem therefore reduces to a single-dimensional maximization:
+\[
+\max_{\beta_t} [\Pi_t(\beta_t) - \overline{\Pi}]^{1-\delta} [\text{CE}_t(\beta_t) - \overline{\text{CE}}]^{\delta}.
+\]
+This yields the first-order condition
+\begin{equation}\label{eq:foc_binding}
+(1-\delta) \frac{\Pi_t'(\beta_t^*)}{\Pi_t(\beta_t^*) - \overline{\Pi}} + \delta \frac{\text{CE}_t'(\beta_t^*)}{\text{CE}_t(\beta_t^*) - \overline{\text{CE}}} = 0,
+\end{equation}
+which implicitly defines the equilibrium slope $\beta_t^*$ as a function of wealth $W_t$ (through $\underline{w}_t$), disagreement payoffs $(\overline{\Pi}, \overline{\text{CE}})$, and the exogenous parameter $\delta$.
+
+The agent's realized bargaining power is
+\[
+\lambda_t = \frac{\text{CE}_t(\beta_t^*) - \overline{\text{CE}}}{\Sigma_t(\beta_t^*)},
+\]
+where $\Sigma_t(\beta_t^*) = [\text{CE}_t(\beta_t^*) - \overline{\text{CE}}] + [\Pi_t(\beta_t^*) - \overline{\Pi}]$. Adjusting the surplus split requires changing $\beta_t$, which directly affects both risk sharing and incentive provision, so $S(\beta_t)$ varies with $\beta_t$ and the Pareto frontier is curved rather than linear, as illustrated in Figure \ref{fig:ntu_frontier}.
+
+\begin{figure}[htbp]
+\centering
+\caption{Pareto frontiers in the slack (linear) and binding (curved) regimes. The linear frontier arises because $\alpha_t$ transfers surplus one-for-one between parties. The curved frontier arises because redistribution requires changing $\beta_t$, which affects total surplus nonlinearly. With the same Nash parameter $\delta$, the agent's realized share satisfies $\lambda^{\text{bind}} \neq \delta$ in the binding regime.}
+\begin{tikzpicture}[scale=1.25]
+    \draw[->] (-0.3,0) -- (5.8,0) node[below left] {Principal's surplus $\Pi_t - \overline{\Pi}$};
+    \draw[->] (0,-0.3) -- (0,5.5) node[above] {Agent's surplus $\text{CE}_t - \overline{\text{CE}}$};
+
+    \fill[gray!12] plot[domain=0:90, smooth, samples=60]
+        ({3.8*sin(\x) * (1 - 0.38*sin(\x)^1.3)},
+         {3.8*cos(\x) * (1 - 0.38*cos(\x)^1.3)})
+        -- (0,0) -- cycle;
+    \node[gray!70, font=\scriptsize, align=center] at (0.55,0.22) {Feasible set\\(binding)};
+
+    \draw[very thick, blue, dashed] (0.15,4.85) -- (4.85,0.15);
+    \node[blue, font=\small, align=center] at (4.5,3.5) {Slack\\(linear)};
+
+    \draw[very thick, red, domain=0:90, smooth, samples=80]
+        plot ({3.8*sin(\x) * (1 - 0.38*sin(\x)^1.3)},
+             {3.8*cos(\x) * (1 - 0.38*cos(\x)^1.3)});
+    \node[red, font=\small, align=center] at (0.85,4.6) {Binding\\(curved)};
+
+    \draw[dashed, blue, thin] (0,0) -- (2.75,2.25);
+    \filldraw[blue] (2.75,2.25) circle (2.5pt);
+    \node[blue, font=\small, above right] at (2.78,2.28) {$N^{\text{slack}}$};
+
+    \draw[dashed, red, thin] (0,0) -- (1.41,2.29);
+    \filldraw[red] (1.41,2.29) circle (2.5pt);
+    \node[red, font=\small, above right] at (1.44,2.32) {$N^{\text{bind}}$};
+
+    \draw[black!60, thick] (39.3:1.05) arc (39.3:58.5:1.05);
+    \node[black!70, font=\scriptsize] at (49:1.5) {$\lambda^{\text{bind}} \neq \delta$};
+
+    \filldraw[black] (0,0) circle (2.5pt);
+    \node[below left, font=\small] at (0,0) {$d$};
+
+\end{tikzpicture}
+\label{fig:ntu_frontier}
+\end{figure}
+
+Since $\underline{w}_t$ depends on wealth through $W_t$, and $\beta_t^*$ depends on $\underline{w}_t$, realized bargaining power $\lambda_t$ becomes history-dependent through the wealth accumulation process. In general, $\lambda_t \neq \delta$ when the constraint binds. When limited liability does not bind, the Pareto frontier is linear and the Nash solution achieves any surplus split by adjusting $\alpha_t$ while keeping efficiency at $\beta^{\text{eff}}$, so $\lambda_t = \delta$ always. When limited liability binds, the constraint pins $\alpha_t$ and the Pareto frontier becomes curved: points corresponding to different wealth levels face different feasible sets, so their realized bargaining power differs even under the same exogenous Nash parameter $\delta$. Moving along the curved frontier requires changing $\beta_t$, which affects total surplus and generates the non-transferability that makes bargaining outcomes history-dependent.
+
+\decisionbox{El resultado sobre la dirección de $\lambda$ sube al cuerpo (S2)}{%
+El enunciado de la Proposición~\ref{prop:lambda_dynamics} (antes B.1) vive ahora en la subsección~\ref{subsec:direction}, con una frase de intuición y la figura de $\lambda$ contra $W$. La prueba se queda en el Apéndice~\ref{app:lambda_dynamics}. Definí $\Pi_s$, $\text{CE}_s$ y $\Sigma$ antes del enunciado.}{%
+(a) Dejar el enunciado en el apéndice y resumirlo en la introducción. (b) Subir también la prueba. (c) Añadir un ejemplo numérico con la calibración base; hoy esas cifras están fuera del texto principal.}
+
+\subsection{Realized bargaining power and wealth}\label{subsec:direction}
+
+{\verde
+The slack regime pins $\lambda_t$ at $\delta$. In the binding regime, the direction in which $\lambda_t$ departs from $\delta$, and how it changes with wealth, is given by the next proposition. Write $\Pi_s:=\Pi_t(\beta_t^*)-\overline\Pi$, $\text{CE}_s:=\text{CE}_t(\beta_t^*)-\overline{\text{CE}}$ and $\Sigma:=\Pi_s+\text{CE}_s=\Sigma_t(\beta_t^*)$, so that $\lambda_t=\text{CE}_s/\Sigma$.
+}
+
+\begin{proposition}[Direction of bargaining-power dynamics]\label{prop:lambda_dynamics}
+Suppose $\nu\ge\kappa$. Then, at every $W_t$ in the binding regime, $\text{CE}_t'(\beta_t^*)>0$ and $\Pi_t'(\beta_t^*)<0$, and
+\[
+\frac{d\beta_t^*}{d\underline w_t} < 0, \qquad \frac{d\lambda_t}{d\underline w_t} = \frac{1}{\Sigma} + \frac{d\beta_t^*}{d\underline w_t}\cdot\frac{\Pi_s\,\text{CE}_t'(\beta_t^*)}{(1-\delta)\Sigma^2}.
+\]
+Whenever
+\begin{equation}\label{eq:lambda_sign_condition}
+\left|\frac{d\beta_t^*}{d\underline w_t}\right|\cdot \text{CE}_t'(\beta_t^*)\cdot\frac{\Pi_s}{1-\delta} \;<\; \Sigma,
+\end{equation}
+the direct transfer effect dominates the indirect incentive effect, so $d\lambda_t/d\underline w_t>0$ and therefore $\lambda'(W_t)<0$: bargaining power is strictly decreasing in accumulated wealth in the binding regime, and $\lambda_t>\delta$ throughout, converging to $\delta$ as $W_t\to\overline W$.
+\end{proposition}
+
+{\verde
+Since $\underline w_t=\overline w-\gamma_w W_t$, a poorer agent faces a higher floor. A higher floor has a direct effect, which transfers one more unit of surplus to the agent and raises $\lambda_t$ by $1/\Sigma$, and an indirect effect through the equilibrium slope, which works in the opposite direction. The sign condition says that the direct effect dominates, so poorer agents receive more than $\delta$ and the excess vanishes at $\overline W$. The proof is in Appendix~\ref{app:lambda_dynamics}, together with the case $\nu<\kappa$. Figure~\ref{fig:wealth_dynamics} illustrates the result.
+}
+
+\begin{figure}[htbp]
+\centering
+\caption{Realized bargaining power $\lambda_t$ as a function of wealth $W_t$ (illustrative). Below the threshold $\overline{W}$ the limited liability constraint binds and $\lambda_t$ falls with wealth toward $\delta$ (solid curve); at and above $\overline{W}$ the constraint is slack and $\lambda_t=\delta$ (dashed line).}
+\begin{tikzpicture}[scale=1.3]
+    \draw[->] (-0.5,0) -- (7.5,0) node[below left] {Wealth $W_t$};
+    \draw[->] (0,-0.5) -- (0,5) node[above] {Bargaining power $\lambda_t$};
+    \draw[dashed, gray] (0,3.2) -- (5,3.2);
+    \node[left] at (0,3.2) {$\delta$};
+    \draw[dashed, black!50, thin] (5,0) -- (5,3.2);
+    \node[below] at (5,-0.15) {$\overline{W}$};
+    \draw[very thick, black, domain=0.5:5, smooth, variable=\x, samples=50]
+        plot ({\x},{4.1-0.18*\x});
+    \draw[very thick, black, dashed] (5,3.2) -- (7.2,3.2);
+    \filldraw[black] (5,3.2) circle (2pt);
+    \node[font=\small, align=center] at (2.0,4.9) {Binding regime: $\lambda_t>\delta$};
+    \node[font=\small, align=center] at (6.2,3.7) {Slack regime:\\$\lambda_t=\delta$};
+\end{tikzpicture}
+\label{fig:wealth_dynamics}
+\end{figure}
+
+\decisionbox{El bienestar pasa de observación a proposición (Q4)}{%
+La descomposición de la pérdida de eficiencia es ahora la Proposición~\ref{prop:welfare}, con una prueba de dos líneas (la forma cuadrática de $S$). Las dos propiedades de $\Delta(W)$ que dependen de la Proposición~\ref{prop:lambda_dynamics} quedan como párrafo después. Dos afirmaciones del texto original se conservan tal cual y piden revisión matemática: que $\beta^*(W)\neq\beta^{\text{eff}}$ en el régimen restringido (se afirma, no se prueba; la proposición solo usa $\Delta>0$ si y solo si $\beta^*\neq\beta^{\text{eff}}$), y que $\Delta(W)\to0$ cuando $W\to\overline{W}$ (usa continuidad de $\beta^*(W)$).}{%
+(a) Dejarla como observación, como estaba. (b) Promover solo la descomposición y dejar las comparativas como corolario. (c) Probar $\beta^*\neq\beta^{\text{eff}}$ en el régimen restringido antes de promoverla.}
+
+\subsection{Welfare}\label{subsec:welfare}
+
+The binding regime generates a third layer of efficiency loss, on top of the two already identified in Section \ref{subsec:moral_hazard}. To see this, consider a constrained planner who respects incentive compatibility, limited liability and both participation constraints but is not subject to Nash bargaining: the planner maximizes total surplus $S(\beta)$ subject to $\alpha \geq \underline{w}(W) - \beta\underline{y}$.
+
+Because $\alpha$ is a pure transfer, it does not enter $S(\beta)$: limited liability restricts how surplus is divided, not how large it is, so it does not restrict the planner's choice of $\beta$. The planner therefore implements $\beta^{\mathrm{eff}}$ together with any $\alpha$ satisfying limited liability and both participation constraints, achieving $S^{\mathrm{eff}} = S(\beta^{\mathrm{eff}})$. Such an $\alpha$ exists when $\underline{w}(W) - \beta^{\mathrm{eff}}\underline{y} \le D(\beta^{\mathrm{eff}}) - \overline{\Pi}$, that is, when the floor on the fixed payment is not above the largest payment the principal can afford (the remaining participation condition, $S^{\mathrm{eff}} \ge \overline{\text{CE}} + \overline{\Pi}$, was imposed in Section \ref{subsec:nash}); we maintain this condition here.
+
+The Nash equilibrium in the binding regime instead chooses $\beta^*(W) \neq \beta^{\mathrm{eff}}$, because the parties use $\beta_t$ both to set incentives and to redistribute surplus. The resulting equilibrium surplus is $S(\beta^*(W)) < S(\beta^{\mathrm{eff}})$, since $\beta^{\mathrm{eff}}$ is the unique maximizer of $S(\beta)$.
+
+{\verde
+\begin{proposition}[Welfare decomposition]\label{prop:welfare}
+Let $\Delta(W):=S^{\mathrm{eff}}-S(\beta^*(W))$. Then
+\[
+\Delta(W)=\frac{(\beta^{\mathrm{eff}}-\beta^*(W))^2}{2}\left(\frac{\theta^2}{k}+\gamma\sigma^2\right)\ge0,
+\]
+with $\Delta(W)=0$ in the slack regime and $\Delta(W)>0$ whenever $\beta^*(W)\neq\beta^{\mathrm{eff}}$, and the efficiency loss relative to first best decomposes as
+\[
+S^{\mathrm{FB}}-S(\beta^*(W)) = \underbrace{(S^{\mathrm{FB}}-S^{\mathrm{eff}})}_{\text{moral hazard}} + \underbrace{\Delta(W)}_{\text{bargaining distortion}}.
+\]
+\end{proposition}
+\begin{proof}
+$S$ is quadratic in $\beta$ with $S'(\beta^{\mathrm{eff}})=0$ and $S''=-(\theta^2/k+\gamma\sigma^2)$, so $S(\beta^{\mathrm{eff}})-S(\beta)=\tfrac12(\theta^2/k+\gamma\sigma^2)(\beta^{\mathrm{eff}}-\beta)^2$ for every $\beta$. Evaluating at $\beta=\beta^*(W)$ gives the formula for $\Delta(W)$, and the decomposition is the identity $S^{\mathrm{FB}}-S(\beta^*)=(S^{\mathrm{FB}}-S^{\mathrm{eff}})+(S^{\mathrm{eff}}-S(\beta^*))$. In the slack regime $\beta^*(W)=\beta^{\mathrm{eff}}$, so $\Delta(W)=0$.
+\end{proof}
+}
+
+Two further features of $\Delta(W)$ are worth noting. First, $\Delta(W)$ is increasing in $|\beta^*(W) - \beta^{\mathrm{eff}}|$, which is itself increasing in how far $W$ is below $\overline{W}$: poorer agents face tighter constraints, larger distortions in $\beta^*$, and greater welfare losses. For $\theta^2/k \ge \gamma\sigma^2$ and $\gamma_w>0$ this follows from Proposition \ref{prop:lambda_dynamics}, which gives $d\beta^*/d\underline{w}<0$ and hence $d\beta^*/dW>0$; since $\beta^*(W)$ coincides with $\beta^{\mathrm{eff}}$ at $\overline{W}$, where the two regimes meet, $\beta^*(W)<\beta^{\mathrm{eff}}$ below $\overline{W}$ and the gap shrinks as $W \to \overline{W}$ (taking $\beta^*(W)$ to be continuous in $W$). Second, for a given deviation $|\beta^*(W) - \beta^{\mathrm{eff}}|$, $\Delta(W)$ is increasing in $\theta^2/k + \gamma\sigma^2$, the curvature of the surplus function: when the risk-incentive trade-off is steep, small deviations of $\beta^*$ from $\beta^{\mathrm{eff}}$ are more costly.
+
+{\verde The bargaining distortion is present only in the binding regime and vanishes as $W\to\overline{W}$.} This decomposition clarifies that policies reducing the stringency of the limited liability constraint (raising $\gamma_w$ or increasing $W$) improve welfare not only by relaxing the constraint directly but also by reducing the bargaining distortion $\Delta(W)$.
+
+\decisionbox{Apéndices reordenados, sin lo dinámico, con figuras en blanco y negro (Q5, S10, S11, S12)}{%
+Apéndice~\ref{app:concavity}: el cálculo de la concavidad. Apéndice~\ref{app:beta_bounds}: el acotamiento de $\beta^*$ sin cambios. Apéndice~\ref{app:lambda_dynamics}: la prueba de la proposición de dirección. Quité la ley de movimiento del logit $\ell_t$ (nunca estaba definido) y la figura de choques, y el párrafo del Apéndice~\ref{app:beta_bounds} que prometía un argumento de continuidad y compacidad para cuando exista el entorno dinámico. Las figuras de cuerpo distinguen las curvas por trazo y por etiqueta; quité ``Source: Own elaboration''. La figura del apéndice~\ref{app:beta_bounds} sigue en rojo y azul porque no la toqué. Los títulos pierden el prefijo ``Appendix:''.}{%
+(a) Conservar el logit y la figura de choques con una frase que defina $\ell_t$ y diga que se desarrolla en la sección dinámica. (b) Redibujar también la figura del apéndice. (c) Dejar ``Source: Own elaboration'' si es formato de la universidad.}
+
+\decisionbox{Nueva sección 4: entorno dinámico (tesis 3.5)}{%
+Port de la sección 3.5 de la tesis: ley de movimiento de la riqueza, por qué la riqueza es el estado, y el problema de Nash recursivo (Definición 4.1). Va después de la sección de Nash estática porque usa $a^*_t=\beta_t\theta/k$, $\underline{w}_t$, $\Gamma(W)$ y el problema de un periodo, todos ya dichos. Quedan para la siguiente versión el equilibrio estacionario de Markov y su existencia y unicidad (tesis 3.6), la representación reducida (3.7) y la dinámica de $\lambda$ y la ergodicidad (3.8). No toqué las secciones 1 a 3, así que los hallazgos L21, L29 y los demás de la lectura en frío siguen sin aplicar.}{%
+(a) Poner la dinámica antes de los benchmarks. (b) Fundir esta sección con la de Nash en una sola.}
+
+\section{Dynamic environment}\label{sec:dynamic}
+
+{\verde Sections 2 and 3 solved each period's bargaining on its own, with the agent's wealth $W_t$ taken as given. The periods are linked, however. What the agent earns today adds to her wealth, wealth sets tomorrow's wage floor, and the floor shapes tomorrow's contract. A contract signed today therefore affects the bargaining of every later period. This section writes that link down and states the problem the parties solve once they take it into account.\par}
+
+{\verde At the end of period $t$ both parties observe output $y_t$ and the contract $(\alpha_t,\beta_t)$. Under incentive compatibility effort is $a_t^*=\beta_t\theta/k$, so both can infer it and compute the agent's wealth at the start of the next period:
+\begin{equation}\label{eq:wealth_law}
+W_{t+1}=W_t+\alpha_t+\beta_t y_t-\frac{k}{2}\,(a_t^*)^2 .
+\end{equation}
+The wage and the cost of effort are the only flows into wealth. Substituting $y_t=\theta a_t^*+\sigma\varepsilon_t$ and $a_t^*=\beta_t\theta/k$ gives
+\[
+W_{t+1}-W_t=\alpha_t+\frac{\theta^2}{2k}\,\beta_t^2+\beta_t\sigma\varepsilon_t ,
+\]
+so the slope $\beta_t$ also sets how much of the output shock reaches the agent's wealth. We assume that wealth is publicly observable, which is what makes the floor $\underline{w}(W_{t+1})=\overline{w}-\gamma_w W_{t+1}$ common knowledge at the start of period $t+1$.\par}
+
+\decisionbox{La descomposición de la ley de riqueza no está en la tesis}{%
+La segunda ecuación (deriva más choque con carga $\beta_t\sigma$) sale de sustituir $y_t$ y $a^*_t$ en la ley de la tesis: $\beta\theta a^*-\tfrac{k}{2}a^{*2}=\beta^2\theta^2/(2k)$. La agregué porque la dinámica de $\lambda$ de la tesis 3.8 depende de que el choque entre con carga $\beta^*\sigma$, y así el lector ve de dónde sale. La ley no tiene depreciación, como la tesis. El código usa una depreciación (0.85) y el overview de timing la lista como hueco abierto.}{%
+(a) Quitar la descomposición y dejar solo la ley. (b) Añadir depreciación $\rho_W$ en la ley y en la descomposición.}
+
+{\verde Repeated contracting problems are in general not stationary. The optimal contract at date $t$ may depend on the whole past of outputs and contracts, which blocks a recursive treatment. \textcite{spear1987} resolve this in the standard repeated moral hazard problem by showing that the agent's promised utility is a sufficient state variable: conditioning on it, no further history is needed. Here wealth plays that role, for two reasons. First, with CARA utility and linear contracts the agent's certainty equivalent in any period is $\text{CE}_t=\alpha_t+C(\beta_t)$, which depends only on the current contract, so past wages leave no wealth effect on her preferences. Second, the wage floor is the only channel through which history enters feasibility. Two histories that lead to the same wealth $W$ give the same feasible set $\Gamma(W)$ of continuation contracts. The continuation problems that follow them are therefore payoff-equivalent, and the optimal continuation values depend on the history only through $W$.\par}
+
+\decisionbox{El argumento de suficiencia es el de la tesis, sin prueba formal}{%
+El párrafo anterior recoge los dos argumentos de la tesis 3.5 (CARA con contratos lineales, y piso como único canal de la historia). La tesis lo llama argumento de dominancia y no lo demuestra como proposición. Lo dejé como argumento en prosa y no como proposición para no afirmar más de lo que está probado. No incluí la frase de la tesis de que el pago esperado es aditivo en $W$, porque no la pude seguir.}{%
+(a) Enunciarlo como proposición con prueba en apéndice, tras revisar el argumento. (b) Dejarlo como está y pedir revisión matemática en la siguiente ronda.}
+
+{\verde Accordingly, we look for stationary functions $\alpha^*(W)$ and $\beta^*(W)$ that solve the same problem at every state $W$. Let $V_P(W)$ and $V_A(W)$ denote the principal's and the agent's equilibrium continuation values when the current wealth is $W$. A contract $(\alpha,\beta)$ chosen at $W$ pays today $\Pi(\alpha,\beta)=D(\beta)-\alpha$ and $\text{CE}(\alpha,\beta)=\alpha+C(\beta)$, and moves wealth to $W'$ by the law of motion \eqref{eq:wealth_law}. Its value to each party adds the discounted expected continuation value at $W'$:
+\begin{align*}
+V_P^{c}(W;\alpha,\beta)&=\Pi(\alpha,\beta)+\rho\,\mathbb{E}\big[V_P(W')\,\big|\,W,\alpha,\beta\big],\\
+V_A^{c}(W;\alpha,\beta)&=\text{CE}(\alpha,\beta)+\rho\,\mathbb{E}\big[V_A(W')\,\big|\,W,\alpha,\beta\big].
+\end{align*}
+If the parties do not agree, the relationship breaks down and they receive the outside options $\overline{\Pi}$ and $\overline{\text{CE}}$.\par}
+
+\decisionbox{Las opciones de salida pasan de pago de un periodo a valor de ruptura}{%
+En la sección 3 el producto de Nash compara $\Pi_t$ y $\text{CE}_t$, pagos de un periodo, con $\overline{\Pi}$ y $\overline{\text{CE}}$. Aquí la Definición 4.1 los compara con valores de continuación, así que $\overline{\Pi}$ y $\overline{\text{CE}}$ son valores de por vida de la ruptura. Es lo que hace la tesis, pero la sección 3 los trata como pagos de un periodo. Esto es el hallazgo L3 de la lectura en frío y aquí se vuelve necesario decidirlo.}{%
+(a) Decir en el modelo que son valores de la ruptura permanente y que la sección 3 es el caso de peso cero para el futuro. (b) Usar opciones de salida distintas en cada sección.}
+
+{\verde
+\begin{definition}[Recursive Nash bargaining problem]\label{def:recursive_nash}
+Given the public wealth $W$, the contract $(\alpha^*(W),\beta^*(W))$ solves
+\[
+\max_{(\alpha,\beta)\in\Gamma(W)}\;\big[V_P^{c}(W;\alpha,\beta)-\overline{\Pi}\big]^{1-\delta}\,\big[V_A^{c}(W;\alpha,\beta)-\overline{\text{CE}}\big]^{\delta},
+\]
+where $\Gamma(W)$ is the feasible set of Section~\ref{subsec:nash}.
+\end{definition}\par}
+
+{\verde The value functions $V_P$ and $V_A$ appear in today's objective and are evaluated at the wealth that today's contract produces, so the same functions that define what the parties bargain over today govern their payoffs tomorrow. The contract chosen today affects future bargaining through the law of motion \eqref{eq:wealth_law}, and the problem is dynamic for that reason. The contract is renegotiated at the start of every period, which is what the definition models, and not within the period (Remark~\ref{rem:renegotiation}). As the weight $\rho$ on the future falls to zero the continuation terms vanish and the problem becomes the one-period problem of Section~\ref{subsec:nash}.\par}
+
+\begin{appendices}
+\section{Concavity of the binding-regime frontier}\label{app:concavity}
+
+\begin{proof}[Proof of Proposition \ref{prop:frontier_concavity}]
+To understand why the Pareto frontier is now curved, consider moving along it by changing $\beta_t$. Both $\Pi_t(\beta_t)$ and $\text{CE}_t(\beta_t)$ depend on $\beta_t$ through the functions $C(\beta_t)$ and $D(\beta_t)$, which are nonlinear. The slope of the frontier in $(\Pi_t, \text{CE}_t)$ space is
+\[
+\frac{d\,\text{CE}_t}{d\,\Pi_t} = \frac{\text{CE}_t'(\beta_t)}{\Pi_t'(\beta_t)},
+\]
+and the curvature is determined by the second derivative of $\text{CE}_t$ with respect to $\Pi_t$.
+
+In the binding regime,
+\[
+\text{CE}_t(\beta) = C(\beta) - \beta\underline{y} + \underline{w}_t, \qquad \Pi_t(\beta) = D(\beta) + \beta\underline{y} - \underline{w}_t,
+\]
+with
+\[
+\text{CE}_t'(\beta) = (\nu-\kappa)\beta - \underline{y}, \qquad \text{CE}_t''(\beta) = \nu - \kappa,
+\]
+\[
+\Pi_t'(\beta) = \nu(1-2\beta) + \underline{y}, \qquad \Pi_t''(\beta) = -2\nu.
+\]
+Note that $C''(\beta) = \nu - \kappa$ can be positive or negative depending on parameters, so the frontier's curvature cannot be established simply by claiming $C$ and $D$ are both concave; $C$ is convex whenever $\nu > \kappa$.
+
+For a curve parametrized by $\beta$, the standard formula for the second derivative of $\text{CE}_t$ as a function of $\Pi_t$ is
+\[
+\frac{d^2\,\text{CE}_t}{d\,\Pi_t^2} = \frac{\text{CE}_t''(\beta)\,\Pi_t'(\beta) - \text{CE}_t'(\beta)\,\Pi_t''(\beta)}{[\Pi_t'(\beta)]^3}.
+\]
+Computing the numerator,
+\begin{align*}
+M &:= \text{CE}_t''(\beta)\,\Pi_t'(\beta) - \text{CE}_t'(\beta)\,\Pi_t''(\beta) \\
+&= (\nu-\kappa)\big[\nu(1-2\beta)+\underline{y}\big] - \big[(\nu-\kappa)\beta - \underline{y}\big](-2\nu) \\
+&= (\nu-\kappa)\nu - 2\nu\beta(\nu-\kappa) + (\nu-\kappa)\underline{y} + 2\nu\beta(\nu-\kappa) - 2\nu\underline{y} \\
+&= \nu(\nu-\kappa) - \underline{y}(\nu+\kappa).
+\end{align*}
+The terms in $\beta$ cancel exactly, so note that $M$ depends only on the model's primitives, and is a constant with respect to $\beta$. Since $\underline{y} < 0$ (Section~\ref{subsec:state}), $-\underline{y}(\nu+\kappa) > 0$, so $M > 0$ whenever $\nu \geq \kappa$, and more generally whenever $|\underline{y}|(\nu+\kappa) > \nu(\kappa-\nu)$.
+
+Given $M$ is a constant, the sign of $d^2\text{CE}_t/d\Pi_t^2$ is the sign of $M/[\Pi_t'(\beta)]^3$, which equals the product of the signs of $M$ and $\Pi_t'(\beta)$ (cubing preserves sign). So the frontier is strictly concave, $d^2\text{CE}_t/d\Pi_t^2 < 0$, exactly where $M$ and $\Pi_t'(\beta)$ have opposite signs; when $M>0$, this means exactly where $\Pi_t'(\beta) < 0$.
+
+Neither $\Pi_t'(\beta)$ nor $\text{CE}_t'(\beta)$ needs to be signed numerically: both sign thresholds can be written in terms of the primitives. Explicitly, $\Pi_t'(\beta) < 0 \iff \beta > (\nu+\underline{y})/(2\nu)$, and $\text{CE}_t'(\beta) > 0 \iff (\nu-\kappa)\beta > \underline{y}$. Since $\underline{y}<0$, the latter inequality holds for every $\beta \geq 0$ whenever $\nu \geq \kappa$, and in that same case $M>0$ holds unconditionally as well, since both summands of $M$ are nonnegative. The segment with $\Pi_t'(\beta)<0$ is also the Pareto-relevant part of the curve when $\nu\ge\kappa$: where $\Pi_t'(\beta)>0$, both payoffs rise with $\beta$, so the point is dominated by one with a larger slope. Finally, the first-order condition \eqref{eq:foc_binding} requires $\Pi_t'(\beta_t^*)$ and $\text{CE}_t'(\beta_t^*)$ to have opposite signs, because both surpluses $\Pi_t-\overline\Pi$ and $\text{CE}_t-\overline{\text{CE}}$ are positive there; so $\text{CE}_t'(\beta_t^*)>0$ implies $\Pi_t'(\beta_t^*)<0$. This gives the proposition.
+\end{proof}
+
+\section{Boundedness of the equilibrium slope}\label{app:beta_bounds}
+
+Throughout, fix $W_t$ in the binding regime and write $\nu:=\theta^2/k$, $\kappa:=\gamma\sigma^2$, so that $\Pi_t(\beta)=D(\beta)+\beta\underline y-\underline w_t$ and $\text{CE}_t(\beta)=C(\beta)-\beta\underline y+\underline w_t$ as in Section \ref{subsec:binding}. The proof below treats $\nu\ge\kappa$ and $\nu<\kappa$ as two cases. \\
+\textbf{A fact about concave functions.} If $g$ is strictly concave on $[0,1]$ with $g(0)>c$ and $g(\beta_0)=c$ for some $\beta_0\in(0,1]$, then $g'(\beta_0)<0$. This is an elementary property of strictly concave, hence strictly unimodal, functions, proved directly here rather than cited, since the argument is shorter than locating a suitable reference: if $g$ were still increasing at $\beta_0$, unimodality of a concave function would force $g\ge g(0)>c$ on $[0,\beta_0]$, contradicting $g(\beta_0)=c$; so the crossing must lie on the decreasing branch. \\
+\begin{assumption}[Regularity of the binding-regime bracket]\label{ass:beta_bounds_reg}
+At $W_t$ in the binding regime, the limited liability floor $\underline w_t=\overline w-\gamma_w W_t$ satisfies
+\[
+\underline y-\overline\Pi \;<\; \underline w_t \;<\; \min\{-\overline\Pi,\ \overline{\text{CE}}\},
+\]
+and there exists $\beta\in(0,1)$ with $\Pi_t(\beta)>\overline\Pi$ and $\text{CE}_t(\beta)>\overline{\text{CE}}$ simultaneously.
+\end{assumption}
+Since $D(0)=D(1)=0$, we have $\Pi_t(0)=-\underline w_t$, $\text{CE}_t(0)=\underline w_t$, and $\Pi_t(1)=\underline y-\underline w_t$, so the first display of Assumption \ref{ass:beta_bounds_reg} is exactly equivalent to conditions (i)-(iii) below. The existence clause is the nonemptiness of the feasible bracket invoked throughout the proof.\\
+\begin{lemma}[Boundedness of the equilibrium slope]\label{lem:beta_bounds}
+Under Assumption \ref{ass:beta_bounds_reg}, at $W_t$
+\begin{enumerate}
+    \item[(i)] $\Pi_t(0)=-\underline w_t>\overline\Pi$,
+    \item[(ii)] $\text{CE}_t(0)=\underline w_t<\overline{\text{CE}}$,
+    \item[(iii)] $\Pi_t(1)<\overline\Pi$,
+\end{enumerate}
+hold, together with the existence of $\beta\in(0,1)$ where both surpluses are simultaneously positive. Then the Nash-optimal slope $\beta_t^*$ solving \eqref{eq:foc_binding} lies in $(0,1)$.
+\end{lemma}
+\begin{proof}
+Figure \ref{fig:beta_bounds} illustrates the argument in both cases.\\
+\textbf{Case $\nu\ge\kappa$.} Since $\nu\ge\kappa$, $\text{CE}_t'(\beta)=(\nu-\kappa)\beta+|\underline y|>0$ for every $\beta\ge0$ (Appendix \ref{app:concavity}), so $\text{CE}_t$ is strictly increasing on $[0,1]$. By (ii), $\text{CE}_t(0)<\overline{\text{CE}}$; since $\text{CE}_t$ is increasing and, by the nonemptiness of the feasible set, exceeds $\overline{\text{CE}}$ somewhere in $(0,1]$, it exceeds $\overline{\text{CE}}$ at $\beta=1$ too, so there is a unique $\widehat\beta_{\mathrm{CE}}\in(0,1)$ with $\text{CE}_t(\widehat\beta_{\mathrm{CE}})=\overline{\text{CE}}$ and $\text{CE}_t(\beta)>\overline{\text{CE}} \iff \beta>\widehat\beta_{\mathrm{CE}}$.\\
+$\Pi_t$ is strictly concave ($\Pi_t''=-2\nu<0$). By (i) and (iii), $\Pi_t(0)>\overline\Pi>\Pi_t(1)$; by continuity (Intermediate Value Theorem) there is $\widehat\beta_\Pi\in(0,1)$ with $\Pi_t(\widehat\beta_\Pi)=\overline\Pi$, and by the fact above $\Pi_t'(\widehat\beta_\Pi)<0$; concavity gives $\Pi_t(\beta)>\overline\Pi \iff \beta<\widehat\beta_\Pi$.\\
+Nonemptiness of the feasible set forces $\widehat\beta_{\mathrm{CE}}<\widehat\beta_\Pi$, so $(\widehat\beta_{\mathrm{CE}},\widehat\beta_\Pi)\subset(0,1)$ is exactly where both surpluses are strictly positive. On this interval,
+\[
+G(\beta) := (1-\delta)\,\frac{\Pi_t'(\beta)}{\Pi_t(\beta)-\overline{\Pi}} + \delta\,\frac{\text{CE}_t'(\beta)}{\text{CE}_t(\beta)-\overline{\text{CE}}}
+\]
+is continuous, with $\Pi_t(\beta)-\overline\Pi\to0^+$ and $\Pi_t'(\beta)\to\Pi_t'(\widehat\beta_\Pi)<0$ as $\beta\to\widehat\beta_\Pi^-$, so the second component stays finite while the first diverges to $-\infty$: $G(\beta)\to-\infty$. Symmetrically, $\text{CE}_t(\beta)-\overline{\text{CE}}\to0^+$ and $\text{CE}_t'(\beta)\to\text{CE}_t'(\widehat\beta_{\mathrm{CE}})>0$ as $\beta\to\widehat\beta_{\mathrm{CE}}^+$, so $G(\beta)\to+\infty$. By the Intermediate Value Theorem, $G$ has a root in $(\widehat\beta_{\mathrm{CE}},\widehat\beta_\Pi)\subset(0,1)$. To see that this root is $\beta_t^*$ itself, let $N(\beta):=[\Pi_t(\beta)-\overline\Pi]^{1-\delta}[\text{CE}_t(\beta)-\overline{\text{CE}}]^{\delta}$ denote the Nash product; $N$ extends continuously to $[\widehat\beta_{\mathrm{CE}},\widehat\beta_\Pi]$ with $N(\widehat\beta_{\mathrm{CE}})=N(\widehat\beta_\Pi)=0$ (one factor vanishes at each endpoint) and $N>0$ somewhere in between, by the nonemptiness of the feasible bracket. By the Extreme Value Theorem, $N$ attains its maximum over $[\widehat\beta_{\mathrm{CE}},\widehat\beta_\Pi]$ at an interior point, where $N$ is differentiable; that point is therefore a critical point of $N$, hence a root of $G=(\log N)'$. This identifies $\beta_t^*\in(\widehat\beta_{\mathrm{CE}},\widehat\beta_\Pi)\subset(0,1)$ directly, without invoking global concavity of the Nash product. (When $\nu\ge\kappa$, Proposition~\ref{prop:frontier_concavity} additionally gives concavity of the constrained Pareto frontier on its Pareto-relevant segment, the standard sufficient condition for uniqueness of the Nash bargaining solution; we do not verify that implication here, since it is not needed for the boundedness claim above.)\\
+\textbf{Case $\nu<\kappa$.} Now $\text{CE}_t''(\beta)=\nu-\kappa<0$, so $\text{CE}_t$ is itself strictly concave, with $\text{CE}_t'(\beta)=(\nu-\kappa)\beta+|\underline y|$ strictly decreasing in $\beta$: positive for $\beta<\tilde\beta$, zero at $\tilde\beta:=|\underline y|/(\kappa-\nu)>0$, and negative for $\beta>\tilde\beta$. $\Pi_t$ remains strictly concave exactly as above, so (i) and (iii) give the same $\widehat\beta_\Pi\in(0,1)$ with $\Pi_t(\widehat\beta_\Pi)=\overline\Pi$, $\Pi_t'(\widehat\beta_\Pi)<0$, and $\Pi_t(\beta)>\overline\Pi \iff \beta<\widehat\beta_\Pi$.\\
+By (ii), $\text{CE}_t(0)<\overline{\text{CE}}$, and $\text{CE}_t$ is strictly increasing on $[0,\min(1,\tilde\beta)]$. By the nonemptiness of the feasible set, $\text{CE}_t$ exceeds $\overline{\text{CE}}$ somewhere in $(0,1]$, and since $\min(1,\tilde\beta)$ is where $\text{CE}_t$ attains its maximum on $[0,1]$, $\text{CE}_t(\min(1,\tilde\beta))>\overline{\text{CE}}$. By the Intermediate Value Theorem there is a unique $\widehat\beta_{\mathrm{CE}}^{-}\in(0,\min(1,\tilde\beta))$ with $\text{CE}_t(\widehat\beta_{\mathrm{CE}}^{-})=\overline{\text{CE}}$, and since $\widehat\beta_{\mathrm{CE}}^{-}<\tilde\beta$, $\text{CE}_t'(\widehat\beta_{\mathrm{CE}}^{-})>0$ directly from the formula above.\\
+Past its peak, $\text{CE}_t$ is strictly decreasing on $[\tilde\beta,1]$ whenever $\tilde\beta<1$. If $\tilde\beta\ge1$, or if $\tilde\beta<1$ and $\text{CE}_t(1)\ge\overline{\text{CE}}$, set $\widehat\beta_{\mathrm{CE}}^{+}:=1$: $\text{CE}_t$ never returns to $\overline{\text{CE}}$ within $[0,1]$. Otherwise $\tilde\beta<1$ and $\text{CE}_t(1)<\overline{\text{CE}}$, and by the Intermediate Value Theorem there is a unique $\widehat\beta_{\mathrm{CE}}^{+}\in(\tilde\beta,1)$ with $\text{CE}_t(\widehat\beta_{\mathrm{CE}}^{+})=\overline{\text{CE}}$; since $\widehat\beta_{\mathrm{CE}}^{+}>\tilde\beta$, $\text{CE}_t'(\widehat\beta_{\mathrm{CE}}^{+})<0$. Either way, $\text{CE}_t(\beta)>\overline{\text{CE}} \iff \beta\in(\widehat\beta_{\mathrm{CE}}^{-},\widehat\beta_{\mathrm{CE}}^{+})$ on $[0,1]$.\\
+Let $\widehat\beta^{*}:=\min(\widehat\beta_\Pi,\widehat\beta_{\mathrm{CE}}^{+})$. Nonemptiness of the feasible set forces $\widehat\beta_{\mathrm{CE}}^{-}<\widehat\beta^{*}$, so $(\widehat\beta_{\mathrm{CE}}^{-},\widehat\beta^{*})\subset(0,1)$ is exactly where both surpluses are strictly positive, and $G$ is defined and continuous on it as above. As $\beta\to(\widehat\beta_{\mathrm{CE}}^{-})^+$, $\text{CE}_t(\beta)-\overline{\text{CE}}\to0^+$ with $\text{CE}_t'(\beta)\to\text{CE}_t'(\widehat\beta_{\mathrm{CE}}^{-})>0$, so $G(\beta)\to+\infty$ exactly as in the case $\nu\ge\kappa$. If $\widehat\beta^{*}=\widehat\beta_\Pi$, the same argument as above gives $G(\beta)\to-\infty$ as $\beta\to(\widehat\beta^{*})^-$; if instead $\widehat\beta^{*}=\widehat\beta_{\mathrm{CE}}^{+}<\widehat\beta_\Pi$, then as $\beta\to(\widehat\beta_{\mathrm{CE}}^{+})^-$, $\text{CE}_t(\beta)-\overline{\text{CE}}\to0^+$ with $\text{CE}_t'(\beta)\to\text{CE}_t'(\widehat\beta_{\mathrm{CE}}^{+})<0$, so the second term of $G$ diverges to $-\infty$ while the first stays finite (since $\Pi_t(\widehat\beta_{\mathrm{CE}}^{+})>\overline\Pi$, as $\widehat\beta_{\mathrm{CE}}^{+}<\widehat\beta_\Pi$), so again $G(\beta)\to-\infty$. By the Intermediate Value Theorem, $G$ has a root in $(\widehat\beta_{\mathrm{CE}}^{-},\widehat\beta^{*})\subset(0,1)$. As in the case $\nu\ge\kappa$, $N(\beta):=[\Pi_t(\beta)-\overline\Pi]^{1-\delta}[\text{CE}_t(\beta)-\overline{\text{CE}}]^{\delta}$ extends continuously to $[\widehat\beta_{\mathrm{CE}}^{-},\widehat\beta^{*}]$ with $N(\widehat\beta_{\mathrm{CE}}^{-})=N(\widehat\beta^{*})=0$ and $N>0$ somewhere inside, so by the Extreme Value Theorem its maximum is attained at an interior point, which is a root of $G$; this identifies $\beta_t^*\in(\widehat\beta_{\mathrm{CE}}^{-},\widehat\beta^{*})\subset(0,1)$. Unlike the case $\nu\ge\kappa$, Proposition~\ref{prop:frontier_concavity} gives concavity here only under conditions (i)-(ii), so this argument deliberately does not claim uniqueness of the maximizer: it establishes only that $\beta_t^*$, whichever root of \eqref{eq:foc_binding} the Nash bargaining problem selects, is interior.
+\end{proof}
+\begin{figure}[htbp]
+\centering
+\caption{Interior slope in the proof of Lemma \ref{lem:beta_bounds} (illustrative curves, $\delta=1/2$; they satisfy $\Pi_t''=-2\nu$, $\text{CE}_t''=\nu-\kappa$ and $\Pi_t'(0)+\text{CE}_t'(0)=\nu$ for $(\nu,\kappa,\underline y)=(2.4,0.4,-1.2)$ in (a) and $(2,6.8,-2.4)$ in (b)). In each panel, the upper graph plots the principal's surplus $\Pi_t(\beta)-\overline\Pi$ (red) and the agent's surplus $\text{CE}_t(\beta)-\overline{\text{CE}}$ (blue), and the shaded band is where both are positive. The lower graph plots the Nash product $[\Pi_t(\beta)-\overline\Pi]^{1-\delta}[\text{CE}_t(\beta)-\overline{\text{CE}}]^{\delta}$, which vanishes at both edges of the band and therefore attains its maximum $\beta_t^*$ at an interior slope. Panel (a), $\nu\ge\kappa$: $\text{CE}_t$ is increasing and the band is $(\widehat\beta_{\mathrm{CE}},\widehat\beta_\Pi)$. Panel (b), $\nu<\kappa$: $\text{CE}_t$ peaks at $\tilde\beta$ and the band is $(\widehat\beta_{\mathrm{CE}}^{-},\widehat\beta^{*})$ with $\widehat\beta^{*}=\min\{\widehat\beta_\Pi,\widehat\beta_{\mathrm{CE}}^{+}\}$, here equal to $\widehat\beta_{\mathrm{CE}}^{+}$.}
+\medskip
+
+\textbf{(a)} $\nu\ge\kappa$\\[2pt]
+\begin{tikzpicture}[x=8cm,y=1.15cm]
+    % shaded band where both surpluses are positive
+    \fill[gray!15] (0.42956,-2.6) rectangle (0.80902,1.75);
+    % upper graph
+    \draw[->] (-0.02,0) -- (1.05,0);
+    \draw[->] (0,-1.3) -- (0,1.85) node[above, font=\small] {Surplus};
+    \draw[very thick, red, domain=0:1, smooth, variable=\x, samples=60]
+        plot ({\x}, {0.6+1.2*\x-2.4*\x*\x});
+    \draw[very thick, blue, domain=0:1, smooth, variable=\x, samples=60]
+        plot ({\x}, {-0.7+1.2*\x+\x*\x});
+    \node[red, font=\small, anchor=south west] at (0.03,0.85) {$\Pi_t-\overline\Pi$};
+    \node[blue, font=\small, anchor=north west] at (0.08,-0.8) {$\text{CE}_t-\overline{\text{CE}}$};
+    \filldraw[black] (0.42956,0) circle (1.5pt);
+    \filldraw[black] (0.80902,0) circle (1.5pt);
+    % lower graph
+    \begin{scope}[shift={(0,-2.6)}, yscale=2.5]
+        \draw[->] (-0.02,0) -- (1.05,0) node[right] {$\beta$};
+        \draw[->] (0,0) -- (0,0.5);
+        \node[right, font=\small] at (0.02,0.42) {Nash product};
+        \draw[very thick, black, domain=0.42956:0.80902, smooth, variable=\x, samples=60]
+            plot ({\x}, {sqrt(max(0,(0.6+1.2*\x-2.4*\x*\x)*(-0.7+1.2*\x+\x*\x)))});
+    \end{scope}
+    % vertical guides and labels
+    \draw[dashed, gray] (0.42956,-2.6) -- (0.42956,1.75);
+    \draw[dashed, gray] (0.80902,-2.6) -- (0.80902,1.75);
+    \draw[dashed, black] (0.64554,-2.6) -- (0.64554,0.85);
+    \filldraw[black] (0.64554,-2.6+2.5*0.42898) circle (1.8pt);
+    \node[below, font=\small] at (0.42956,-2.65) {$\widehat\beta_{\mathrm{CE}}$};
+    \node[below, font=\small] at (0.80902,-2.65) {$\widehat\beta_\Pi$};
+    \node[below, font=\small] at (0.64554,-3.05) {$\beta_t^*$};
+    \node[below, font=\small] at (0,-2.65) {$0$};
+    \node[below, font=\small] at (1,-2.65) {$1$};
+\end{tikzpicture}
+
+\medskip
+\textbf{(b)} $\nu<\kappa$\\[2pt]
+\begin{tikzpicture}[x=8cm,y=1.15cm]
+    \fill[gray!15] (0.29588,-2.6) rectangle (0.70412,1.75);
+    \draw[->] (-0.02,0) -- (1.05,0);
+    \draw[->] (0,-1.1) -- (0,1.85) node[above, font=\small] {Surplus};
+    \draw[very thick, red, domain=0:1, smooth, variable=\x, samples=60]
+        plot ({\x}, {1.6-0.4*\x-2*\x*\x});
+    \draw[very thick, blue, domain=0:1, smooth, variable=\x, samples=60]
+        plot ({\x}, {-0.5+2.4*\x-2.4*\x*\x});
+    \node[red, font=\small, anchor=south west] at (0.03,1.55) {$\Pi_t-\overline\Pi$};
+    \node[blue, font=\small, anchor=north west] at (0.06,-0.62) {$\text{CE}_t-\overline{\text{CE}}$};
+    \filldraw[black] (0.29588,0) circle (1.5pt);
+    \filldraw[black] (0.70412,0) circle (1.5pt);
+    \filldraw[black] (0.8,0) circle (1.5pt);
+    \begin{scope}[shift={(0,-2.6)}, yscale=4]
+        \draw[->] (-0.02,0) -- (1.05,0) node[right] {$\beta$};
+        \draw[->] (0,0) -- (0,0.33);
+        \node[right, font=\small] at (0.02,0.25) {Nash product};
+        \draw[very thick, black, domain=0.29588:0.70412, smooth, variable=\x, samples=60]
+            plot ({\x}, {sqrt(max(0,(1.6-0.4*\x-2*\x*\x)*(-0.5+2.4*\x-2.4*\x*\x)))});
+    \end{scope}
+    \draw[dashed, gray] (0.29588,-2.6) -- (0.29588,1.75);
+    \draw[dashed, gray] (0.70412,-2.6) -- (0.70412,1.75);
+    \draw[dashed, gray] (0.8,-2.6) -- (0.8,0);
+    \draw[dashed, gray] (0.5,-2.6) -- (0.5,0.1);
+    \draw[dashed, black] (0.4559,-2.6) -- (0.4559,0.95);
+    \filldraw[black] (0.4559,-2.6+4*0.30906) circle (1.8pt);
+    \node[below, font=\small] at (0.29588,-2.65) {$\widehat\beta_{\mathrm{CE}}^{-}$};
+    \node[below, font=\small] at (0.70412,-2.65) {$\widehat\beta_{\mathrm{CE}}^{+}$};
+    \node[below, font=\small] at (0.8,-3.05) {$\widehat\beta_\Pi$};
+    \node[below, font=\small] at (0.5,-2.65) {$\tilde\beta$};
+    \node[below, font=\small] at (0.4559,-3.05) {$\beta_t^*$};
+    \node[below, font=\small] at (0,-2.65) {$0$};
+    \node[below, font=\small] at (1,-2.65) {$1$};
+\end{tikzpicture}
+\label{fig:beta_bounds}
+\end{figure}
+
+\section{Direction of $\lambda'(W_t)$ in the binding regime}\label{app:lambda_dynamics}
+
+Fix $W_t$ in the binding regime, with $\Pi_s$, $\text{CE}_s$ and $\Sigma$ as defined before Proposition~\ref{prop:lambda_dynamics}, evaluated at the equilibrium slope $\beta_t^*$ solving \eqref{eq:foc_binding}. Realized bargaining power is $\lambda_t=\text{CE}_s/\Sigma$; since $\underline w_t=\overline w-\gamma_w W_t$, its sensitivity to wealth is $\lambda'(W_t)=-\gamma_w\,(d\lambda/d\underline w)|_{W_t}$ by the chain rule.
+
+\begin{proof}[Proof of Proposition \ref{prop:lambda_dynamics}]
+Write \[G(\beta,\underline w_t):=(1-\delta)\Pi_t'(\beta)/\Pi_s+\delta\,\text{CE}_t'(\beta)/\text{CE}_s,\] so $\beta_t^*$ solves $G(\beta_t^*,\underline w_t)=0$. By the Implicit Function Theorem, since $\partial G/\partial\beta=\mathrm{SOC}<0$ at the Nash optimum,
+\[
+\frac{d\beta_t^*}{d\underline w_t}=-\frac{\partial G/\partial\underline w_t}{\mathrm{SOC}}.
+\]
+Using $\partial\Pi_s/\partial\underline w_t=-1$ and $\partial\text{CE}_s/\partial\underline w_t=+1$,
+\[
+\frac{\partial G}{\partial\underline w_t}=\frac{(1-\delta)\Pi_t'(\beta_t^*)}{\Pi_s^2}-\frac{\delta\,\text{CE}_t'(\beta_t^*)}{\text{CE}_s^2}.
+\]
+The FOC \eqref{eq:foc_binding} gives $(1-\delta)\Pi_t'(\beta_t^*)/\Pi_s=-\delta\,\text{CE}_t'(\beta_t^*)/\text{CE}_s$, so $\Pi_t'(\beta_t^*)$ and $\text{CE}_t'(\beta_t^*)$ always have opposite signs, regardless of $\nu$ versus $\kappa$. Since $\nu\ge\kappa$, Lemma \ref{lem:beta_bounds} (case $\nu\ge\kappa$) gives $\text{CE}_t'(\beta_t^*)>0$ unconditionally, so $\Pi_t'(\beta_t^*)<0$. Both terms of $\partial G/\partial\underline w_t$ are then negative, so $\partial G/\partial\underline w_t<0$, and with $\mathrm{SOC}<0$, $d\beta_t^*/d\underline w_t=-(\partial G/\partial\underline w_t)/\mathrm{SOC}<0$.\\
+Differentiating $\lambda_t=\text{CE}_s/\Sigma$ totally in $\underline w_t$ through both its direct dependence and its dependence via $\beta_t^*$, and using $d\Pi_s/d\underline w_t=-1+\Pi_t'(\beta_t^*)\,d\beta_t^*/d\underline w_t$, $d\text{CE}_s/d\underline w_t=1+\text{CE}_t'(\beta_t^*)\,d\beta_t^*/d\underline w_t$, and $dS/d\underline w_t=\Sigma'(\beta_t^*)\,d\beta_t^*/d\underline w_t$ (the direct $\pm1$ terms cancel, since $\underline w_t$ is a pure transfer that leaves total surplus unchanged except through $\beta_t^*$), the quotient rule gives
+\[
+\frac{d\lambda_t}{d\underline w_t}=\frac{1}{\Sigma}+\frac{d\beta_t^*}{d\underline w_t}\cdot\frac{\text{CE}_t'(\beta_t^*)\Sigma-\text{CE}_s\,\Sigma'(\beta_t^*)}{\Sigma^2}.
+\]
+Since $\Sigma'(\beta_t^*)=\Pi_t'(\beta_t^*)+\text{CE}_t'(\beta_t^*)$, the numerator simplifies to $\text{CE}_t'(\beta_t^*)\Pi_s-\text{CE}_s\,\Pi_t'(\beta_t^*)$; substituting $\Pi_t'(\beta_t^*)=-\frac{\delta}{1-\delta}\frac{\Pi_s}{\text{CE}_s}\text{CE}_t'(\beta_t^*)$ from the FOC reduces it to $\Pi_s\,\text{CE}_t'(\beta_t^*)/(1-\delta)$, giving the stated expression for $d\lambda_t/d\underline w_t$. Since $\text{CE}_t'(\beta_t^*)>0$ and $d\beta_t^*/d\underline w_t<0$, the second term is negative; condition \eqref{eq:lambda_sign_condition} is exactly the statement that its magnitude is smaller than the direct term $1/\Sigma$, so $d\lambda_t/d\underline w_t>0$. The chain rule $\lambda'(W_t)=-\gamma_w\,(d\lambda_t/d\underline w_t)$ then gives $\lambda'(W_t)<0$ for $\gamma_w>0$. Since $\lambda_t=\delta$ exactly at $W_t=\overline W$ (the slack-regime value) and $\lambda_t$ is decreasing on the binding domain, $\lambda_t>\delta$ throughout.
+\end{proof}
+When $\nu<\kappa$, the same argument applies verbatim wherever $\text{CE}_t'(\beta_t^*)>0$, which by Lemma \ref{lem:beta_bounds} (case $\nu<\kappa$) holds whenever $\beta_t^*<\tilde\beta=|\underline y|/(\kappa-\nu)$; the opposite conclusion, $\lambda'(W_t)>0$, holds on the complementary range $\beta_t^*>\tilde\beta$, since there $\text{CE}_t'(\beta_t^*)<0$ flips the sign of every step above.
+
+
+\end{appendices}
+\end{document}
