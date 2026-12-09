@@ -6,6 +6,7 @@ Una fila por ronda. Cada ronda dice a qué versión del borrador se refiere (arc
 |---|---|---|---|---|
 | Estructura 1 | 2026-12-09 | `bargainigpower_draft.tex`, copia de trabajo del 2026-12-09 (commit `52ff16b` más cambios sin commitear) | Documento completo, 21 pp. | `estilo/rondas/2026-12-09_ronda_estructura_1.md` (12 hallazgos S: 3 altos, 7 medios, 2 bajos; 5 preguntas para Jean; una pasada, sin lector en frío) |
 | Lectura en frío 1 | 2026-12-09 | `borradores/2026-12-09_bargaining_v4_limpio.pdf` (v4, 19 pp.) | Documento completo; lector sin la conversación, una pasada, con prueba de comprensión de la sección 1 | `estilo/rondas/2026-12-09_lectura_en_frio_1_v4.md` (41 hallazgos L: 19 altos, 16 medios, 6 bajos; 5 preguntas para Jean) |
+| Lectura en frío 2 | 2026-12-09 | `borradores/2026-12-09_bargaining_v7_limpio.pdf` (v7, 21 pp.) | Documento completo, con prueba de comprensión de las secciones 1 y 4; lector distinto del de la lectura 1 | `estilo/rondas/2026-12-09_lectura_en_frio_2_v7.md` (49 hallazgos M: 12 altos, 27 medios, 10 bajos; preguntas Q6 a Q10 nuevas) |
 
 ## Versiones de trabajo
 
