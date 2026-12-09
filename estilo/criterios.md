@@ -37,7 +37,7 @@ Libros de apoyo, en `~/Documents/personal/writing`:
 
 ## Cómo se presenta un modelo (de los actores a las reglas)
 
-Destilado de Thomson 3.7 y 4.2, Cochrane, y de cómo abren el modelo Holmström-Milgrom (1987), Spear-Srivastava (1987) y Battaglini (2005).
+Destilado de Thomson 3.7 y 4.2, Cochrane, y de cómo abren el modelo Holmström-Milgrom (1987), Spear-Srivastava (1987), Thomas-Worrall (1990) y Battaglini (2005). Ninguno de los cuatro divide su sección del modelo en subsecciones: la abren con una frase concreta (quiénes son y qué hacen) y definen cada símbolo al primer uso.
 
 1. **Primero un párrafo en lenguaje llano.** Sin símbolos ni términos técnicos: quiénes son, qué hacen en un periodo y qué observa cada uno. El lector sabe de qué trata el modelo desde la primera frase. (Spear-Srivastava abren con una frase de qué es el juego y el timing en dos oraciones.)
 2. **Cada actor por separado, antes de reunirlos.** Tecnología, preferencias y contrato primero. La economía propiamente dicha (restricciones, negociación, equilibrio) después. (Thomson 4.2)
