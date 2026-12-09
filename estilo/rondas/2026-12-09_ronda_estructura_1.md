@@ -40,7 +40,7 @@ El paper no tiene resumen, introducción ni conclusión. El resultado que lo jus
 
 - La Observación 1.1 sobre renegociación está en el sitio correcto: justifica el timing justo cuando aparece.
 - El párrafo de apertura de 1.5 dice para qué sirve la subsección y qué cambia frente a los benchmarks.
-- La frase de la p. 14 que explica por qué β hace doble trabajo cuando la LL ata ("β_t is being asked to perform two tasks simultaneously") es la intuición central del paper. Dice lo correcto y merece estar en la introducción.
+- La frase de la p. 13 que explica por qué β hace doble trabajo cuando la LL ata ("β_t is being asked to perform two tasks simultaneously") es la intuición central del paper. Dice lo correcto y merece estar en la introducción.
 - Las pruebas de los apéndices ya están separadas del cuerpo.
 
 ## 3. Esqueleto propuesto
