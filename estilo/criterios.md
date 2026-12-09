@@ -25,6 +25,7 @@ Libros de apoyo, en `~/Documents/personal/writing`:
 - Los umbrales y puntos críticos siguen la notación de la literatura de contratos (barra, sombrero, tilde, subíndices de rol), sin abreviaturas con `\mathrm{}` como hi o lo.
 - `thesis_draft.tex` no se edita. Todo arreglo va en `bargainigpower_draft.tex`.
 - Los bloques de color (olive, azul, rojo) llevan "\\" para separar párrafos y no líneas en blanco.
+- Cada párrafo usa solo lo que se dijo antes y no trabaja sobre lo que viene después. El lector no sabe qué sigue, y hay que convencerlo de seguir leyendo. Sin promesas a futuro ("W_t se introduce en la Sección 2.2", "la Sección 4 muestra que", "como veremos"). Si un párrafo necesita un objeto, el objeto se define antes. (Jean; Cochrane sobre previews y recalls; Thomson 3.7)
 
 ## Orden de un paper de este tipo
 
@@ -33,6 +34,17 @@ Libros de apoyo, en `~/Documents/personal/writing`:
 3. **Cada sección se entiende sola.** Si depende de la introducción para entenderse, o la repite, es un hallazgo de estructura.
 4. **Pocos resultados, bien presentados.** Con cinco proposiciones, se pregunta cuáles se pueden fundir, bajar a corolario o mandar al apéndice.
 5. **Todo argumento informal apunta a un resultado, una definición o una prueba que existe.**
+
+## Cómo se presenta un modelo (de los actores a las reglas)
+
+Destilado de Thomson 3.7 y 4.2, Cochrane, y de cómo abren el modelo Holmström-Milgrom (1987), Spear-Srivastava (1987) y Battaglini (2005).
+
+1. **Primero un párrafo en lenguaje llano.** Sin símbolos ni términos técnicos: quiénes son, qué hacen en un periodo y qué observa cada uno. El lector sabe de qué trata el modelo desde la primera frase. (Spear-Srivastava abren con una frase de qué es el juego y el timing en dos oraciones.)
+2. **Cada actor por separado, antes de reunirlos.** Tecnología, preferencias y contrato primero. La economía propiamente dicha (restricciones, negociación, equilibrio) después. (Thomson 4.2)
+3. **El timing al final de la presentación**, cuando cada paso ya tiene nombre. Es una lista numerada de etapas. Las etapas se llaman "etapa 1, 2, ..." y no "t=0", para no chocar con el índice de periodo.
+4. **Cada término se define solo con términos ya definidos.** Una variable de estado se define antes del primer párrafo que la usa. No se introduce notación dentro del enunciado de una proposición. (Thomson 3.7)
+5. **El timing dice qué enlaza un periodo con el siguiente.** Si solo la riqueza lo hace, se escribe así.
+6. **Sin promesas.** Cero frases "se discute en la Sección X" dentro del modelo. Si algo se justifica después de usarse, se reordena.
 
 ## Formato de una ronda
 
