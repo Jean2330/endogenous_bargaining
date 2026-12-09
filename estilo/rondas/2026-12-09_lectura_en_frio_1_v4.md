@@ -77,7 +77,7 @@ Escrita por el lector al terminar la Observación 1.1.
 
 ## Preguntas para Jean
 
-1. **Q1, dinámica.** ¿Este paper tiene una sección dinámica? Si no, ρ sobra y la etapa 5 y las frases sobre historia deben irse. Si sí, la etapa 5 necesita su ley de W. El lector esperaba la dinámica por la etapa 5.
+1. **Q1, dinámica. Respondida por Jean (2026-12-09): sí habrá dinámica.** Falta portar de `borradores/jean_thesis.pdf` las secciones 3.5 a 3.8 y la sección 4. Pregunta original: ¿Este paper tiene una sección dinámica? Si no, ρ sobra y la etapa 5 y las frases sobre historia deben irse. Si sí, la etapa 5 necesita su ley de W. El lector esperaba la dinámica por la etapa 5.
 2. **Q2, notación.** ¿Renombramos γ_w y w̄, omitimos el subíndice t dentro del periodo y renombramos Π_s y CE_s?
 3. **Q3, Observación 1.1.** ¿La dejamos en el modelo o la movemos a después del resultado principal?
 4. **Q4, caso ν < κ.** ¿Sube al cuerpo el resultado de signo contrario?
