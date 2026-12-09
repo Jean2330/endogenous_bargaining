@@ -91,6 +91,17 @@ as the advisor-facing flags; this entry stays here as the durable reminder
 that the thesis text itself has not been corrected yet, only the ported
 version in `bargainigpower_draft.tex`.
 
+### Thesis Proposition 3.1 (existence and uniqueness of the stationary equilibrium) is not ported, its proof has gaps
+
+`thesis_draft.tex` proves existence and uniqueness of the PMSE by a Blackwell contraction argument on the map T that uses the Nash contract given the current value functions. Four points look wrong and block porting it as stated (see the decision boxes in `borradores/2026-12-09_bargaining_v6.tex`):
+
+1. Monotonicity is checked for a fixed contract, but the Nash maximizer moves when the value functions move, so $V_P\le\tilde V_P$ does not give $T_PV_P\le T_P\tilde V_P$.
+2. Adding a constant $c$ to $V_P$ shifts the factor $V_P^c-\overline{\Pi}$ by $\rho c$ for every contract, which changes the Nash maximizer. The thesis says the maximizing contract is unchanged.
+3. The thesis takes the wealth domain compact, with $W_{\max}$ chosen so the ergodic support fits inside, but its own Proposition 3.4 gives support $[\underline W,\infty)$, and with Gaussian shocks no compact interval is invariant.
+4. Strict quasiconcavity of the Nash product is justified by the thesis's single-crossing Lemma C.1, while Appendix `app:beta_bounds` of the draft only proves an interior root and does not claim uniqueness.
+
+In the draft, the PMSE is defined and strict quasiconcavity enters as Assumption `ass:domain`(ii). Existence is not claimed. Options: assume existence, prove it by a fixed-point argument that does not need monotonicity, or leave it to the numerical section.
+
 ## Resolved
 (move items here once fixed, with the commit that fixed them)
 
