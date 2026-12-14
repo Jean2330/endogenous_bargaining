@@ -40,6 +40,7 @@ Libros de apoyo, en `~/Documents/personal/writing`:
 Destilado de Thomson 3.7 y 4.2, Cochrane, y de cómo abren el modelo Holmström-Milgrom (1987), Spear-Srivastava (1987), Thomas-Worrall (1990) y Battaglini (2005). Ninguno de los cuatro divide su sección del modelo en subsecciones: la abren con una frase concreta (quiénes son y qué hacen) y definen cada símbolo al primer uso.
 
 1. **Primero un párrafo en lenguaje llano.** Sin símbolos ni términos técnicos: quiénes son, qué hacen en un periodo y qué observa cada uno. El lector sabe de qué trata el modelo desde la primera frase. (Spear-Srivastava abren con una frase de qué es el juego y el timing en dos oraciones.)
+   Sin introducción, el modelo abre además con la pregunta, un periodo contado completo, un diagrama del ciclo (solo palabras, en blanco y negro) y el resultado principal, sin anunciar secciones ni resultados numerados. (Jean, 2026-12-14; Cochrane: empezar por la contribución central)
 2. **Cada actor por separado, antes de reunirlos.** Tecnología, preferencias y contrato primero. La economía propiamente dicha (restricciones, negociación, equilibrio) después. (Thomson 4.2)
 3. **El timing al final de la presentación**, cuando cada paso ya tiene nombre. Es una lista numerada de etapas. Las etapas se llaman "etapa 1, 2, ..." y no "t=0", para no chocar con el índice de periodo.
 4. **Cada término se define solo con términos ya definidos.** Una variable de estado se define antes del primer párrafo que la usa. No se introduce notación dentro del enunciado de una proposición. (Thomson 3.7)
