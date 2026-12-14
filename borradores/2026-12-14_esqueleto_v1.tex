@@ -1,0 +1,145 @@
+% Esqueleto 1 (2026-12-14): nuevo orden del paper, solo enunciados y transiciones.
+% Con cajas: pdflatex archivo.tex. Limpio: pdflatex "\def\limpio{}\input{archivo.tex}"
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,tikz,float,caption}
+\usepackage{decisiones}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{bargaining power}
+\author{}
+\date{Skeleton of 2026-12-14}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\decisionbox{El orden nuevo: un problema, una identidad, un teorema}{%
+El esqueleto va de la negociación al modelo: (1) la pregunta, (2) una identidad de Nash sobre una frontera cualquiera, (3) de dónde sale la frontera, (4) un solo teorema, (5) la dinámica. Desaparecen como secciones los benchmarks de información simétrica, riesgo moral y principal diseñador. Todo cabe en una figura: una sola frontera, curva a la izquierda y recta a la derecha.}{%
+(a) Conservar un benchmark de riesgo moral antes de la sección 3. (b) Fundir las secciones 2 y 3.}
+
+\section{The question}
+
+Two parties bargain over how to divide the gains from a relationship. Theory usually gives each of them a weight and, when money can be passed freely between them, each takes exactly that fraction of the gains. Money cannot always be passed freely. A principal who hires a risk-averse agent may face a floor below which her pay cannot fall, and then part of the division has to run through incentives, which change the size of what is divided.
+
+We ask what share the agent obtains. It exceeds her bargaining weight whenever the floor binds, and it falls towards that weight as she becomes wealthier.
+
+\section{Bargaining on a frontier}
+
+A principal and an agent split gains $g_P$ and $g_A$ over their outside options. The attainable pairs are bounded by a decreasing, concave and differentiable frontier $g_P=F(g_A)$. Let $m:=-F'(g_A)>0$ be what the principal gives up to leave the agent one unit better off. The contract maximizes $g_A^{\delta}\,g_P^{1-\delta}$ on the frontier, with $\delta\in(0,1)$, and the agent's realized share is $\lambda:=g_A/(g_A+g_P)$.
+
+\begin{proposition}[Realized share]\label{prop:share}
+At an interior solution,
+\[
+\frac{\lambda}{1-\lambda}=\frac{\delta}{1-\delta}\cdot\frac{1}{m}.
+\]
+Hence $\lambda=\delta$ if $m=1$, and $\lambda>\delta$ if $m<1$.
+\end{proposition}
+
+The weight $\delta$ is therefore the agent's share only when a unit costs the principal exactly a unit. Everything else in the model serves to say what $m$ is.
+
+\section{Where the frontier comes from}
+
+The agent chooses effort $a$, unseen by the principal, and output is $y=\theta a+\sigma\varepsilon$ with $\varepsilon\sim\mathcal N(0,1)$. Effort costs $ka^2/2$, the agent has constant absolute risk aversion $\gamma$, and the principal is risk neutral. A contract pays $\alpha+\beta y$. Write $\nu:=\theta^2/k$ and $\kappa:=\gamma\sigma^2$. The agent chooses $a=\beta\theta/k$, so her certainty equivalent and the principal's profit are
+\[
+\mathrm{CE}=\alpha+\tfrac12(\nu-\kappa)\beta^2,\qquad \Pi=\nu\beta(1-\beta)-\alpha .
+\]
+Their sum $S(\beta)$ is largest at $\beta^{e}=\nu/(\nu+\kappa)$. Let $\Sigma:=S(\beta^{e})-\overline{\mathrm{CE}}-\overline\Pi>0$ be the largest total gain over the outside options.
+
+The wage floor applies to the worst output level $\underline y<0$: pay there cannot fall below $\underline w(W)=\bar w-\gamma_w W$, which is lower the larger the agent's wealth $W$, with $\gamma_w>0$. With $b:=|\underline y|$ the floor reads $\alpha\ge\underline w(W)+\beta b$.
+
+The floor limits the fixed payment from below only. An agent who is to gain a lot receives a high $\alpha$, the slope stays at $\beta^{e}$, and one unit moves from the principal to her at a cost of one unit. To leave her with less, $\alpha$ can be lowered only until it hits the floor. From that point on the slope has to move away from $\beta^{e}$. Let $M:=\nu(\nu-\kappa)+b(\nu+\kappa)$. It moves down if $M>0$, which holds in particular when $\nu\ge\kappa$, and up if $M<0$.
+
+\decisionbox{El ``piso'' es sobre el peor escenario, no sobre todo pago}{%
+Con producto normal y $\beta>0$, el pago cae por debajo de $\underline w$ con probabilidad positiva. La restricción efectiva es $\alpha\ge\underline w(W)+\beta b$, con un parámetro $b$ que no se observa y que entra en el resultado. El borrador lo admite en una frase (lectura en frío 3, punto 5).}{%
+(a) Ruido acotado, con lo que sí hay un piso. (b) Presentar el peor escenario como supuesto desde el inicio.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95, >=stealth]
+\draw[->] (0,0) -- (5.6,0) node[right] {$g_A$};
+\draw[->] (0,0) -- (0,5.4) node[above] {$g_P$};
+\draw[dashed] (0,5) -- (3,2);
+\draw[very thick] (3,2) -- (5,0);
+\draw[very thick, domain=0.5:3, samples=60] plot (\x, {2+(3-\x)-0.18*(3-\x)*(3-\x)});
+\fill (3,2) circle (2pt);
+\draw[dotted] (3,2) -- (3,0) node[below] {$g_A^{e}(W)$};
+\node[align=left, font=\small] at (1.4,1.9) {floor binds\\ $m<1$};
+\node[align=left, font=\small] at (4.9,1.4) {floor slack\\ $m=1$};
+\node[align=left, font=\small] at (3.4,4.4) {transfers without a floor};
+\end{tikzpicture}
+\caption{The frontier at a given wealth: curved where the floor binds, straight where it does not.}\label{fig:frontier}
+\end{figure}
+
+On the curved part $\alpha=\underline w(W)+\beta b$, the gains are $g_A(\beta)=\tfrac12(\nu-\kappa)\beta^2+b\beta+\underline w(W)-\overline{\mathrm{CE}}$ and $g_P(\beta)=\nu\beta(1-\beta)-b\beta-\underline w(W)-\overline\Pi$, and the cost of a unit for the agent is
+\[
+m(\beta)=-\frac{g_P'(\beta)}{g_A'(\beta)}=\frac{\nu(2\beta-1)+b}{(\nu-\kappa)\beta+b}.
+\]
+It equals one at $\beta^{e}$ and depends on wealth only through $\beta$.
+
+\decisionbox{Una sola frontera en vez de dos regímenes}{%
+El borrador habla de un régimen holgado (frontera lineal) y uno activo (frontera curva). Son dos tramos de una misma frontera cóncava: el piso solo limita $\alpha$ por abajo, así que las ganancias altas de la agente se alcanzan con transferencias. Los tramos se unen de forma tangente en $\beta^{e}$. La figura del esqueleto es esquemática.}{%
+(a) Mantener la presentación por regímenes.}
+
+\section{The result}
+
+The curved part is strictly concave whenever $M\neq0$. Agreement lands on the straight part when wealth is at least
+\[
+\overline W=\frac{\bar w-\overline{\mathrm{CE}}-\delta\Sigma+\tfrac12(\nu-\kappa)(\beta^{e})^2+\beta^{e}b}{\gamma_w}.
+\]
+
+\begin{theorem}\label{thm:main}
+Suppose $M\neq0$ and the solution is interior. If $W\ge\overline W$, the slope is $\beta^{e}$ and $\lambda=\delta$. If $W<\overline W$:
+\begin{enumerate}
+\item the solution is unique, with $\beta^*(W)<\beta^{e}$ if $M>0$ and $\beta^*(W)>\beta^{e}$ if $M<0$;
+\item the agent's share exceeds her weight, $\lambda(W)>\delta$;
+\item $\lambda(W)$ is strictly decreasing in $W$ and $\beta^*(W)$ moves monotonically towards $\beta^{e}$, with $\beta^*\to\beta^{e}$ and $\lambda\to\delta$ as $W\to\overline W$.
+\end{enumerate}
+\end{theorem}
+
+A poor agent has a high floor. It hands her more than her weight would, and the principal takes some of it back by changing her incentives, at the expense of surplus.
+
+\begin{corollary}
+Surplus $S(\beta^*(W))$ increases with the agent's wealth up to $S(\beta^{e})$.
+\end{corollary}
+
+Her share is a fraction of a surplus that is smaller the poorer she is, so her gain can be smaller while her share is larger.
+
+\decisionbox{El teorema ya no pide condiciones sobre parámetros}{%
+El borrador necesita la condición (2) y $\nu\ge\kappa$ para firmar $\lambda'(W)$. La lectura en frío 3 encontró que la condición (2) es la conclusión reescrita, así que la Proposición 3.2 es circular, y que el último párrafo del apéndice C ($\lambda'>0$ cuando $\nu<\kappa$) es falso. Con la identidad de la Proposición 1, $\lambda$ depende de $W$ solo a través de $\beta^*$ y queda un solo caso no genérico fuera, $M=0$. La prueba del apéndice es mía. Comprobada en números: calibración base ($\overline W=0.931$, $\lambda$ de 0.577 a 0.400), 300 juegos de parámetros al azar con $M>0$ y 300 con $M<0$, sin violaciones. Falta auditarla.}{%
+(a) Pasarla por una ronda de auditoría de demostraciones antes de escribir el paper.}
+
+\decisionbox{El paper habla de la fracción, no de que a la agente le vaya mejor}{%
+Ejemplo verificado ($\nu=2$, $\kappa=1$, $b=2$, $\delta=0.5$, $\overline\Pi=0.2$): al subir el piso, la fracción de la agente pasa de 0.50 a 0.77 y su ganancia cae de 0.233 a 0.063, porque el excedente total cae de 0.467 a 0.082. ``Poder de negociación'' sugiere que le va mejor.}{%
+(a) Llamar a $\lambda$ solo ``fracción'' y decir junto al teorema que la ganancia puede caer. (b) Cambiar el objeto al pago de la agente, donde el resultado solo vale cerca de $\overline W$.}
+
+\section{Wealth over time}
+
+The theorem takes wealth as given, and wealth is what the agent accumulates. Suppose the parties bargain each period over that period's gains. Wealth moves by pay net of the cost of effort, $W_{t+1}=W_t+\alpha_t+\beta_t y_t-ka_t^2/2$, which at the equilibrium contract is
+\[
+W_{t+1}-W_t=\mathrm{CE}_t+\tfrac12\kappa\beta_t^2+\beta_t\sigma\varepsilon_t .
+\]
+
+\begin{proposition}[Drift]\label{prop:drift}
+If $\overline{\mathrm{CE}}\ge0$, expected wealth rises after every agreement. Starting above $\overline W$, there is positive probability that the floor never binds again, and on that event $\lambda_t=\delta$ for all $t$.
+\end{proposition}
+
+\decisionbox{Dinámica: tres decisiones antes de escribirla}{%
+(1) Negociación periodo por periodo o problema recursivo. El esqueleto usa la primera: el teorema se traslada sin cambios y la dinámica sale en una ecuación. El recursivo (sección 4 del borrador) no tiene resultados, y en él $\alpha$ mueve la riqueza futura, así que ni siquiera $\lambda=\delta$ con piso holgado está probado. (2) Con la ley de la tesis, cualquier contrato con $\mathrm{CE}_t\ge\overline{\mathrm{CE}}\ge0$ da deriva positiva, así que no puede haber distribución estacionaria con media finita y la Proposición 3.4 de la tesis no se sostiene como está. La tesis declara en su sección 4 que los números usan una depreciación de 0.85 que el modelo no tiene. (3) La agente no consume: la riqueza solo sirve para bajarle el piso.}{%
+(a) Ley de la tesis: el resultado de largo plazo es que el piso deja de importar y $\lambda$ llega a $\delta$. (b) Añadir depreciación o consumo como supuesto económico: puede haber distribución estacionaria con los dos tramos. (c) Volver al problema recursivo.}
+
+\appendix
+\section{Proofs}
+
+\textit{Proposition \ref{prop:share}.} The first-order condition of $\delta\ln g_A+(1-\delta)\ln F(g_A)$ is $\delta/g_A=(1-\delta)\,m/F(g_A)$. Rearranging gives $g_A/g_P=\delta/((1-\delta)m)$.
+
+\textit{Theorem \ref{thm:main}.} Let $s\in\{-1,1\}$ be the sign of $M$, let $\tau:=s\beta$ and $\tau^{e}:=s\beta^{e}$, and write derivatives with respect to $\tau$. Since the derivative of $m$ in $\beta$ has the sign of $M$, $m'>0$. Consider a contract on the floor with $\tau>\tau^{e}$. If it gives the agent at least $g_A(\beta^{e})$, a fixed payment at $\beta^{e}$ gives her the same and the principal more. If it gives her less, then $g_A'<0$ there, which with $M\neq0$ implies $g_P'<0$, so a lower $\tau$ is better for both. Hence only $\tau\le\tau^{e}$ matters. On that range $g_A'>0$: the expression $(\nu-\kappa)\beta+b$ is positive on $[0,\beta^{e}]$ when $M>0$ and negative above $\beta^{e}$ when $M<0$. An undominated contract has moreover $g_P'<0$, so $m>0$ and the first-order condition has the sign of
+\[
+B(\tau,w)=\frac{\delta}{g_A}-\frac{(1-\delta)\,m}{g_P},\qquad w:=\underline w(W),
+\]
+which is strictly decreasing in $\tau$ and in $w$. Hence the solution is unique. At $\tau^{e}$ we have $m=1$, and $W<\overline W$ gives $g_A(\beta^{e})>\delta\Sigma$. If $g_P(\beta^{e})>0$, then $B(\tau^{e},w)<0$. In either case $\tau^*<\tau^{e}$, so $m<1$ at the solution and Proposition \ref{prop:share} gives $\lambda>\delta$. A richer agent has a lower $w$, so $B$ rises and its root $\tau^*$ rises. Then $m$ rises and, by Proposition \ref{prop:share}, $\lambda$ falls. At $W=\overline W$ the root is $\tau^{e}$. \qed
+
+\textit{Proposition \ref{prop:drift}.} Agreement gives $g_A>0$, so the drift $\overline{\mathrm{CE}}+g_A+\kappa\beta^2/2$ is positive. Above $\overline W$ the increments are independent and identically distributed normal variables with positive mean. A random walk with positive drift started above a level stays above it forever with positive probability. \qed
+
+\end{document}

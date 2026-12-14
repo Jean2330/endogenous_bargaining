@@ -156,3 +156,10 @@ starts above $\delta$ and descends).
 `thesis_draft.tex` itself (Theorem `thm:central`, Appendix `ProofProp2`,
 Figure `fig:wealth_dynamics`) still has the old, wrong-signed version; only
 `bargainigpower_draft.tex` has been corrected so far.
+
+## 2026-12-14: tres hallazgos sobre el borrador y la tesis
+
+1. **La condición (2) de la Proposición 3.2 sobra.** Con $\lambda/(1-\lambda)=\delta/((1-\delta)m(\beta^*))$, $\lambda$ depende de $W$ solo por $\beta^*$, y $\lambda>\delta$ decreciente en $W$ vale para todo $\nu,\kappa$ con $M=\nu(\nu-\kappa)+b(\nu+\kappa)\neq0$. Prueba en `borradores/2026-12-14_esqueleto_v1.tex` (sin auditar).
+2. **El último párrafo de `app:lambda_dynamics` en `bargainigpower_draft.tex` es falso** ($\lambda'>0$ cuando $\beta^*>\tilde\beta$). Contraejemplo: $\nu=2$, $\kappa=6.8$, $b=0.8$, $\delta=0.1$. Sin corregir en el borrador.
+3. **Proposición 3.4 de la tesis (ergodicidad).** Con $W_{t+1}=W_t+\alpha+\beta y-c(a)$ y $\mathrm{CE}_t\ge\overline{\mathrm{CE}}\ge0$, la deriva es $\mathrm{CE}_t+\kappa\beta_t^2/2>0$: no puede haber distribución estacionaria con media finita. Los números de la tesis usan $\rho_W=0.85$, que no está en el modelo teórico.
+
