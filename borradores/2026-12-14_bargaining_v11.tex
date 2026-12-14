@@ -1,0 +1,229 @@
+% Version 11 (2026-12-14): correcciones de la lectura en frio 4, prueba por punto de desacuerdo, seccion 5 en un parrafo.
+% Con cajas: pdflatex archivo.tex. Limpio: pdflatex "\def\limpio{}\input{archivo.tex}"
+% Necesita decisiones.sty y repbib.bib en el directorio superior (o copiados al lado).
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,tikz,float,caption,pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[style=apa, sorting=nyt]{biblatex}
+\addbibresource{../repbib.bib}
+\usepackage{decisiones}
+\usepgfplotslibrary{groupplots}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{bargaining power\\ \large Draft of 2026-12-14, version 11}
+\author{}
+\date{Last modification: \today}
+
+\begin{document}
+\maketitle
+
+\decisionbox{Qué cambió respecto de la v10}{%
+Cuatro cosas: (1) corregidas las dos frases falsas sobre la frontera, la descripción del piso y la cita sobre renegociación; (2) la prueba del teorema ahora mueve el punto de desacuerdo sobre una frontera fija; (3) una sola calibración, que muestra fracción, ganancia y pendiente; (4) la sección 5 es un párrafo.\\
+En verde va el texto nuevo.}{%
+(a) Volver a la v10.}
+
+\section{The question}
+
+Two parties bargain over how to divide the gains from a relationship. Theory usually gives each of them a weight and, when money can be passed freely between them, each takes exactly that fraction of the gains. Money cannot always be passed freely. {\verde A principal who hires a risk-averse agent may have to pay her at least a floor in the worst case the contract covers,} and then part of the division has to run through incentives, which change the size of what is divided.
+
+We ask what share of the gains the agent obtains. It exceeds her bargaining weight whenever the floor binds. {\verde The floor hands her a larger share than her weight would, and the principal can take it back only by moving her incentives away from the efficient ones, so that each unit this takes from her gives him less than a unit. The floor is lower the richer she is, and the excess disappears as she gains wealth.\par}
+
+\section{Bargaining on a frontier}
+
+A principal (he) and an agent (she) have a relationship that is worth more to them than what each can get alone. Write $g_P$ and $g_A$ for their gains over their outside options, both measured in money. The pairs of gains that a contract can deliver are bounded by a frontier $g_P=F(g_A)$, decreasing, concave and differentiable. Its slope is the price of the agent's gain: $m:=-F'(g_A)\ge0$ is what the principal gives up to leave her one unit better off. The contract maximizes $g_A^{\delta}\,g_P^{1-\delta}$ on the frontier, where $\delta\in(0,1)$ is her bargaining weight, and her share of the gains is $\lambda:=g_A/(g_A+g_P)$.
+
+\begin{proposition}[Share and weight]\label{prop:share}
+At an interior solution,
+\[
+\frac{\lambda}{1-\lambda}=\frac{\delta}{1-\delta}\cdot\frac{1}{m}.
+\]
+Hence $\lambda=\delta$ if $m=1$, and $\lambda>\delta$ if $m<1$.
+\end{proposition}
+
+If money could be passed freely, a unit less for him would be a unit more for her, $m$ would equal one everywhere and her share would be her weight. When a unit for her costs him less than a unit, bargaining gives her more than her weight. The weight $\delta$ is a primitive and the share $\lambda$ is an outcome, and what separates them is $m$.
+
+\section{Where the frontier comes from}
+
+The principal is risk neutral and the agent has constant absolute risk aversion $\gamma>0$. She chooses an effort $a\ge0$, which he does not observe, at a cost $ka^2/2$ in money, with $k>0$. Output, which both observe, is $y=\theta a+\sigma\varepsilon$ with $\varepsilon\sim\mathcal N(0,1)$ and $\theta,\sigma>0$. A contract pays $\alpha+\beta y$: a fixed payment and a share $\beta\in[0,1]$ of output. We restrict attention to such linear contracts, the form that \textcite{holmstrom1987} obtain as optimal in a model without a floor on pay.
+
+{\verde The agent has wealth $W$, which both observe. The contract covers outputs down to a fixed adverse level $\underline y<0$, and her pay at that output cannot fall below a floor, which is lower the wealthier she is, $\underline w(W)=\bar w-\gamma_wW$ with $\gamma_w>0$. Output is normal, so lower outputs have positive probability and the floor does not reach them. With $b:=|\underline y|$ the floor reads
+\[
+\alpha\ge\underline w(W)+\beta b .
+\]
+Each party has an outside option, worth $\overline\Pi\ge0$ in money to him and $\overline{\mathrm{CE}}\ge0$ to her.\par}
+
+\decisionbox{El piso y la cita}{%
+El texto dice ahora que el piso es sobre el pago en el peor producto que cubre el contrato. La cita de Ohlendorf y Schmitz pasa a Fudenberg y Tirole (1990), cuyo resumen verifiqué: con renegociación después del esfuerzo el principal no puede inducir esfuerzo alto con certeza.}{%
+(a) Ruido acotado, con lo que sí hay un piso.}
+
+A period runs in five stages.
+\begin{enumerate}
+\item Both observe the agent's wealth $W$.
+\item They bargain over $(\alpha,\beta)$, with weight $\delta$ for her, among the contracts that respect the floor. They maximize the product of the gains over the outside options raised to their weights. If no contract leaves both better off than their outside options, there is no agreement. {\verde We call the contract they agree on the Nash contract, and write $\beta^*(W)$ for its slope and $\lambda(W)$ for her share.}
+\item She chooses effort $a$, which he does not observe.
+\item Output $y$ is realized and she is paid $\alpha+\beta y$.
+\item Her wealth is updated with her pay net of the cost of effort.
+\end{enumerate}
+The contract is not reopened between stages 3 and 4. {\verde Once effort is sunk both would gain by replacing the slope with a suitable fixed payment, and an agent who expected this for certain would not work \parencite{fudenberg1990}.}
+
+The agent's certainty equivalent, $\alpha+\beta\theta a-\gamma\beta^2\sigma^2/2-ka^2/2$, is strictly concave in $a$, so she chooses $a=\beta\theta/k$. Write $\nu:=\theta^2/k$ and $\kappa:=\gamma\sigma^2$. Her certainty equivalent and his expected profit are then
+\[
+\mathrm{CE}=\alpha+\tfrac12(\nu-\kappa)\beta^2,\qquad \Pi=\nu\beta(1-\beta)-\alpha .
+\]
+The fixed payment moves money one for one from him to her. The slope sets the size of the total, $S(\beta)=\mathrm{CE}+\Pi=\nu\beta-\tfrac12(\nu+\kappa)\beta^2$, which is largest at $\beta^{e}=\nu/(\nu+\kappa)$, the usual compromise between incentives and insurance. Let $\Sigma:=S(\beta^{e})-\overline{\mathrm{CE}}-\overline\Pi>0$ be the largest total gain over the outside options.
+
+{\verde Wealth enters only through the floor. Write $\alpha=\underline w(W)+\alpha_0$. The floor then says $\alpha_0\ge\beta b$, which does not involve wealth. Let
+\[
+u_A:=\alpha_0+\tfrac12(\nu-\kappa)\beta^2,\qquad u_P:=\nu\beta(1-\beta)-\alpha_0 .
+\]
+Her gain and his are $g_A=u_A-d_A$ and $g_P=u_P-d_P$, where
+\[
+d_A:=\overline{\mathrm{CE}}-\underline w(W),\qquad d_P:=\overline\Pi+\underline w(W).
+\]
+The pairs $(u_A,u_P)$ within the parties' reach are the same at every wealth. Wealth only moves the point $(d_A,d_P)$ from which gains are counted. A higher floor is more money that is hers in any agreement, so it lowers $d_A$ and raises $d_P$ by the same amount: a poorer agent's point lies further up and to the left on the line $d_A+d_P=\overline{\mathrm{CE}}+\overline\Pi$.\par}
+
+{\verde The floor limits the fixed payment from below only. To leave the agent well off, the parties set a high $\alpha_0$, keep the slope at $\beta^{e}$ and pass money between them at a cost of one unit per unit. To leave her with less they lower $\alpha_0$, until $\alpha_0=\beta b$. Call $u_A^{e}:=\beta^{e}b+\tfrac12(\nu-\kappa)(\beta^{e})^2$ her payoff at that point. To give her less than that, $\alpha_0$ stays at $\beta b$ and the slope moves away from $\beta^{e}$. A steeper slope on the floor raises the fixed payment she is owed by $b$ and changes the rest of her certainty equivalent by $(\nu-\kappa)\beta$. If the sum is positive at $\beta^{e}$, as it is when $\nu\ge\kappa$, money is taken from her by flattening her incentives, and otherwise by steepening them. Either way the principal gains from this only up to his preferred contract on the floor, with slope $\beta_P:=\max\{0,(\nu-b)/(2\nu)\}$.\par}
+
+{\verde
+\begin{proposition}[The frontier]\label{prop:frontier}
+The efficient pairs $(u_A,u_P)$ are those of the contracts with $\alpha_0=\beta b$ and $\beta$ between $\beta_P$ and $\beta^{e}$, and of those with $\beta=\beta^{e}$ and $\alpha_0\ge\beta^{e}b$. They form a concave frontier $u_P=F(u_A)$. When $\beta_P\neq\beta^{e}$ its slope is continuous: it is $-1$ on the second set and, on the first, $-m(\beta)$ with
+\[
+m(\beta)=\frac{\nu(2\beta-1)+b}{(\nu-\kappa)\beta+b},
+\]
+which increases with $u_A$ from $m(\beta_P)\in[0,1)$ to one.
+\end{proposition}
+On the curve, taking a unit from her gives him less than a unit, because the total shrinks. Where the curve starts, at his preferred contract, she cannot be given less.\par}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1, >=stealth]
+\draw[->] (0,0) -- (5.7,0) node[right] {$u_A$};
+\draw[->] (0,0) -- (0,5.3) node[above] {$u_P$};
+\draw[dashed] (0,5) -- (3,2);
+\draw[very thick] (3,2) -- (5,0);
+\draw[very thick, domain=0.222:3, samples=60] plot (\x, {2+(3-\x)-0.18*(3-\x)*(3-\x)});
+\fill (0.222,3.389) circle (1.6pt);
+\fill (3,2) circle (1.6pt);
+\draw[dotted] (3,2) -- (3,0) node[below] {$u_A^{e}$};
+\draw[gray] (0,2) -- (2,0);
+\fill (2,0) circle (1.8pt) node[below] {$D_{\mathrm{rich}}$};
+\draw[->] (2,0) -- (3.5,1.5);
+\fill (3.5,1.5) circle (1.8pt) node[above right] {$N_{\mathrm{rich}}$};
+\fill (0.6,1.4) circle (1.8pt) node[right=2pt] {$D_{\mathrm{poor}}$};
+\draw[->] (0.6,1.4) -- (2.271,2.633);
+\fill (2.271,2.633) circle (1.8pt) node[above right] {$N_{\mathrm{poor}}$};
+\node[font=\small, anchor=west] at (0.9,4.55) {without the floor};
+\node[font=\small] at (0.85,2.95) {$m<1$};
+\node[font=\small] at (4.95,0.75) {$m=1$};
+\end{tikzpicture}
+\caption{One frontier, two agents. The curve and the line are the same at every wealth. Gains are counted from the points $D$, and the points $N$ are the Nash contracts. The richer agent's contract is on the straight part. The poorer agent's point $D$ is further up and to the left, and her contract is on the curve. Drawn for $\delta=1/2$, where the segment from $D$ to $N$ has the slope of the frontier with its sign reversed.}\label{fig:frontier}
+\end{figure}
+
+\decisionbox{Frontera fija y punto de desacuerdo móvil}{%
+La idea es del lector en frío 4. El piso ya no deforma la frontera: mueve el punto desde el que se cuentan las ganancias. La figura es esquemática. La Proposición~\ref{prop:frontier} dice dónde termina la curva, que era lo que faltaba en la v10, y ya no necesita definir $M$ fuera del apéndice.}{%
+(a) Volver al plano de ganancias, con la frontera trasladándose.}
+
+\section{The result}
+
+{\verde Gains are counted from $(d_A,d_P)$. Without the floor the parties would choose $\beta^{e}$ and use $\alpha$ to give the agent $\delta\Sigma$. That split is on the frontier when $\delta\Sigma\ge g_A^{e}(W):=u_A^{e}-d_A$, that is, when her wealth is at least
+\[
+\overline W:=\frac{\bar w-\overline{\mathrm{CE}}-\delta\Sigma+\tfrac12(\nu-\kappa)(\beta^{e})^2+\beta^{e}b}{\gamma_w}.
+\]
+
+\begin{theorem}[Wealth and share]\label{thm:main}
+Let $W$ be such that an agreement exists. The Nash contract is unique. If $W\ge\overline W$, its slope is $\beta^{e}$ and $\lambda=\delta$. If $W<\overline W$:
+\begin{enumerate}
+\item the agent's share exceeds her weight, $\lambda(W)>\delta$;
+\item $\lambda(W)$ is strictly decreasing in $W$ and tends to $\delta$ as $W\to\overline W$;
+\item the slope $\beta^*(W)$ is $\beta^{e}$ if $\beta_P=\beta^{e}$, and otherwise lies strictly between $\beta_P$ and $\beta^{e}$ and moves monotonically towards $\beta^{e}$ as $W$ rises.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The Nash contract maximizes $\delta\ln(u_A-d_A)+(1-\delta)\ln(F(u_A)-d_P)$. This is strictly concave in $u_A$, so the contract is unique. For $W\ge\overline W$ it is on the straight part with $g_A=\delta\Sigma$. Let $W<\overline W$. If $\beta_P=\beta^{e}$ the frontier is the straight part alone, the contract stays at $u_A^{e}$ and $\lambda=g_A^{e}(W)/\Sigma$, which exceeds $\delta$ and falls with $W$. Otherwise, at $u_A^{e}$ the derivative of the objective has the sign of $\delta/g_A-(1-\delta)/g_P$, which is negative because $g_A>\delta\Sigma$ there (if $g_P\le0$ the point is out of reach). So the solution is on the curve. It is not at its left end: there either $m=0$ and the derivative is positive, or $\beta_P=0$ and the two gains add up to $-\overline{\mathrm{CE}}-\overline\Pi\le0$. Hence
+\[
+\frac{\delta}{u_A-d_A}=\frac{(1-\delta)\,m}{F(u_A)-d_P}
+\]
+with $m<1$, and Proposition \ref{prop:share} gives $\lambda>\delta$. A higher floor lowers the left side and raises the right side at every $u_A$. The solution therefore moves left, $m$ falls and, by Proposition \ref{prop:share}, $\lambda$ rises. The floor falls as $W$ rises, which gives the monotonicity of $\lambda$ and of the slope. At $W=\overline W$ the solution is $u_A^{e}$.
+\end{proof}
+
+A poorer agent comes to the table with more money that is hers in any agreement. The principal can take some of it back only through the slope, and each unit she then loses gives him less than a unit, so they stop while her share is still above $\delta$.\par}
+
+\decisionbox{El teorema y su prueba}{%
+La prueba pasa de casi una página a un párrafo y ya no separa casos por el signo de $M$. Cubre también $\beta_P=\beta^{e}$, que la v10 excluía. La escribí a partir de la idea del lector; la Proposición~\ref{prop:frontier} la comprobé en 4000 juegos de parámetros al azar. Ningún lector independiente ha revisado esta versión de la prueba.}{%
+(a) Mandarla a auditar. (b) Volver a la prueba de la v10, que sí fue auditada.}
+
+\begin{corollary}[Surplus]\label{cor:surplus}
+Total surplus falls short of $S(\beta^{e})$ by
+\[
+S(\beta^{e})-S(\beta^*(W))=\tfrac12(\nu+\kappa)\big(\beta^{e}-\beta^*(W)\big)^2 ,
+\]
+{\verde which is zero above $\overline W$ and, below it, decreases with $W$ unless $\beta_P=\beta^{e}$.}
+\end{corollary}
+
+{\verde A larger share does not mean a larger gain, since the total is smaller the poorer she is. Figure~\ref{fig:baseline} shows her share, her gain and the slope at $\theta=1$, $k=2$, $\gamma=1$, $\sigma=0.3$, $b=0.5$, $\delta=0.4$, $\bar w=-0.3$, $\gamma_w=0.2$ and outside options equal to zero. Here $\overline W=0.93$, and there is no agreement at $W\le-1.5$. As her wealth falls from $0.93$ to $-1$, her share rises from $0.40$ to $0.58$, while her gain goes from $0.085$ to $0.072$, after rising to $0.088$ on the way. At $W=-1.4$ her share is $0.76$ and her gain $0.041$.\par}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=9mm}, width=0.36\textwidth, height=4.8cm, xlabel={$W$}, xmin=-1.5, xmax=1.6, xtick={-1,0,1}, tick label style={font=\footnotesize}, title style={font=\small}, scaled y ticks=false, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}]
+\nextgroupplot[title={share $\lambda$}, ymin=0.35, ymax=0.85]
+\addplot[very thick, black] coordinates {(-1.45,0.8178) (-1.40,0.7577) (-1.35,0.7167) (-1.20,0.6384) (-1.000,0.5766) (-0.879,0.5502) (-0.759,0.5287) (-0.638,0.5107) (-0.517,0.4953) (-0.397,0.4820) (-0.276,0.4703) (-0.155,0.4599) (-0.034,0.4506) (0.086,0.4422) (0.207,0.4345) (0.328,0.4276) (0.448,0.4212) (0.569,0.4153) (0.690,0.4098) (0.810,0.4047) (0.931,0.4000) (1.6,0.4000)};
+\addplot[dashed, black] coordinates {(-1.5,0.4) (0.931,0.4)};
+\addplot[dotted, black] coordinates {(0.931,0.35) (0.931,0.85)};
+\node[font=\footnotesize] at (axis cs:-1.2,0.37) {$\delta$};
+\nextgroupplot[title={her gain $g_A$}, ymin=0, ymax=0.1]
+\addplot[very thick, black] coordinates {(-1.450,0.0308) (-1.350,0.0483) (-1.200,0.0619) (-1.000,0.0723) (-0.879,0.0765) (-0.759,0.0798) (-0.638,0.0823) (-0.517,0.0842) (-0.397,0.0857) (-0.276,0.0867) (-0.155,0.0875) (-0.034,0.0879) (0.086,0.0882) (0.207,0.0882) (0.328,0.0880) (0.448,0.0876) (0.569,0.0871) (0.690,0.0864) (0.810,0.0857) (0.931,0.0847) (1.6,0.0847)};
+\addplot[dotted, black] coordinates {(0.931,0) (0.931,0.1)};
+\node[font=\footnotesize] at (axis cs:1.25,0.012) {$\overline W$};
+\nextgroupplot[title={slope $\beta^*$}, ymin=0, ymax=1]
+\addplot[very thick, black] coordinates {(-1.45,0.0791) (-1.40,0.1168) (-1.35,0.1477) (-1.20,0.2234) (-1.000,0.3062) (-0.879,0.3509) (-0.759,0.3928) (-0.638,0.4326) (-0.517,0.4707) (-0.397,0.5072) (-0.276,0.5425) (-0.155,0.5766) (-0.034,0.6097) (0.086,0.6419) (0.207,0.6733) (0.328,0.7039) (0.448,0.7338) (0.569,0.7631) (0.690,0.7917) (0.810,0.8199) (0.931,0.8475) (1.6,0.8475)};
+\addplot[dashed, black] coordinates {(-1.5,0.8475) (0.931,0.8475)};
+\addplot[dotted, black] coordinates {(0.931,0) (0.931,1)};
+\node[font=\footnotesize] at (axis cs:-1.05,0.92) {$\beta^{e}$};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Share, gain and slope as functions of wealth.}\label{fig:baseline}
+\end{figure}
+
+\decisionbox{El objeto es la fracción}{%
+Queda una sola calibración. La ganancia no es monótona en la riqueza, y el texto lo dice. ``Bargaining power'' en el título sugiere que a la agente le va mejor.}{%
+(a) Cambiar el título por algo sobre la fracción. (b) Añadir un resultado sobre el nivel, que solo vale cerca de $\overline W$.}
+
+\textcite{pitchford1998} shows that, when the agent has limited liability, the division of bargaining power between the parties changes the surplus they generate. \textcite{demougin2006} study it with the Nash solution on a concave frontier, for a risk-neutral and financially constrained agent. Here the agent is risk averse, her floor moves with her wealth, and the theorem compares the share she obtains with her weight.
+
+\decisionbox{Qué es nuevo y qué no}{%
+Leí el manuscrito de Demougin y Helm: ya tiene piso, frontera cóncava y Nash, con agente neutral al riesgo, piso fijo en cero y señal binaria. No enuncia la fracción realizada contra el peso ni estática comparativa en riqueza. De Pitchford solo leí el resumen. Balkenborg (2001) usa Nash en un problema parecido según Demougin y Helm, y no lo leí. La identidad de la Proposición~\ref{prop:share} es Nash de libro de texto. La novedad está en la riqueza, la aversión al riesgo y la fracción como objeto.}{%
+(a) Leer Pitchford y Balkenborg antes de escribir la introducción. (b) Comprobar además Mookherjee y Ray (2002), que Demougin y Helm citan.}
+
+\section{Wealth over time}
+
+{\verde The theorem takes wealth as given. Suppose the relationship is repeated, that each period the parties bargain over the gains of that period alone, without regard to later ones, and that her wealth moves by her pay net of the cost of effort, $W_{t+1}=W_t+\alpha_t+\beta_ty_t-ka_t^2/2$. With $a_t=\beta_t\theta/k$ this is $W_{t+1}-W_t=\mathrm{CE}_t+\tfrac12\kappa\beta_t^2+\beta_t\sigma\varepsilon_t$, which has positive mean after any agreement. A good period lowers her floor and brings her share down towards her weight, and a bad one does the opposite. Above $\overline W$ the contract no longer changes and wealth is a random walk with positive drift, so with positive probability an agent who starts there never sees the floor bind.\par}
+
+\decisionbox{La sección 5 es ahora un párrafo}{%
+Quité la proposición y su prueba: su contenido depende de suponer que las partes no miran el futuro. Siguen abiertas: la miopía; qué pasa si la riqueza cae donde no hay acuerdo; que la agente no consume; y que la Proposición 3.4 de la tesis no se sostiene, porque la deriva es positiva.}{%
+(a) Cortar la sección entera. (b) Recuperar el problema recursivo de la v9, después de arreglarlo.}
+
+\printbibliography
+
+\appendix
+\section{Proofs}
+
+\textit{Proposition \ref{prop:share}.} The first-order condition of $\delta\ln g_A+(1-\delta)\ln F(g_A)$ is $\delta/g_A=(1-\delta)\,m/F(g_A)$. Rearranging gives $g_A/g_P=\delta/((1-\delta)m)$. \qed
+
+\medskip
+{\verde
+\textit{Proposition \ref{prop:frontier}.} Let $h(\beta):=b\beta+\tfrac12(\nu-\kappa)\beta^2$ and $k(\beta):=\nu\beta(1-\beta)-b\beta$ be her payoff and his on the floor. A contract off the floor with $\beta\neq\beta^{e}$ is dominated: moving $\beta$ towards $\beta^{e}$ and adjusting $\alpha_0$ to keep her payoff raises the total, and so his. Take now a contract on the floor. If $\beta_P=\beta^{e}$, both $h$ and $k$ are largest there and every other slope is dominated. Otherwise, a slope beyond $\beta_P$, seen from $\beta^{e}$, gives both less than $\beta_P$ does. A slope beyond $\beta^{e}$, seen from $\beta_P$, is dominated too: if it gives her at least $u_A^{e}$, a fixed payment at $\beta^{e}$ gives her the same and him more, and if it gives her less, a slope closer to $\beta^{e}$ gives both more. What remains are the two sets in the statement.
+
+Along the first, as the slope goes from $\beta_P$ to $\beta^{e}$ her payoff rises and his falls, because $h'$ has there the sign of $h'(\beta^{e})$ and $k$ is concave with its maximum at $\beta_P$. The slope of the frontier is $-m$ with $m=-k'/h'$, and
+\[
+\frac{dm}{du_A}=\frac{M}{h'(\beta)^3}>0,\qquad M:=\nu(\nu-\kappa)+b(\nu+\kappa)=(\nu+\kappa)\,h'(\beta^{e}),
+\]
+since $M$ and $h'(\beta)$ have the same sign. At $\beta_P$ either $k'=0$ and $m=0$, or $\beta_P=0$ and $m=1-\nu/b\in[0,1)$. At $\beta^{e}$, $m=1$, so the two sets join with the same slope and $F$ is concave. \qed\par}
+
+\medskip
+\textit{Corollary \ref{cor:surplus}.} $S$ is quadratic with $S'(\beta^{e})=0$ and $S''=-(\nu+\kappa)$, which gives the formula. The rest follows from Theorem \ref{thm:main}. \qed
+
+\end{document}
