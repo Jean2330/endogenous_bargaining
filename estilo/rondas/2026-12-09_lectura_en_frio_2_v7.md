@@ -87,7 +87,7 @@
 
 Las preguntas Q2 a Q5 de la lectura 1 siguen vigentes (notación, Observación 1.1, caso ν < κ, unicidad de β*). Nuevas:
 
-6. **Q6, información de la riqueza (M36).** Si la riqueza es pública y entra el costo del esfuerzo, el principal infiere el esfuerzo de W_{t+1}. ¿El costo se trata como no monetario y la riqueza acumula solo salarios, o se mantiene la ley de la tesis?
+6. **Q6, información de la riqueza (M36). Respondida por Jean (2026-12-14): como la tesis, el costo entra en la riqueza pública. Aplicado en la v8, con el Lema 4.1 sobre el esfuerzo.** Si la riqueza es pública y entra el costo del esfuerzo, el principal infiere el esfuerzo de W_{t+1}. ¿El costo se trata como no monetario y la riqueza acumula solo salarios, o se mantiene la ley de la tesis?
 7. **Q7, opciones de salida (M9, M39).** ¿Π̄ y CE̅ son valores presentes de la ruptura permanente? Si lo son, hay que redefinir Γ(W) y decir qué es el caso de peso cero.
 8. **Q8, papel de α en la dinámica (M40).** Con α en la ley de la riqueza, ¿se conserva el régimen holgado de la sección 3 (β = β^eff, λ = δ) en el problema recursivo?
 9. **Q9, interpretación del signo de λ (M30, M8).** ¿Se mantiene "bargaining power" como etiqueta de λ, y se pone la intuición del piso como garantía en el cuerpo?
