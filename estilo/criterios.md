@@ -46,6 +46,7 @@ Destilado de Thomson 3.7 y 4.2, Cochrane, y de cómo abren el modelo Holmström-
 4. **Cada término se define solo con términos ya definidos.** Una variable de estado se define antes del primer párrafo que la usa. No se introduce notación dentro del enunciado de una proposición. (Thomson 3.7)
 5. **El timing dice qué enlaza un periodo con el siguiente.** Si solo la riqueza lo hace, se escribe así.
 6. **Sin promesas.** Cero frases "se discute en la Sección X" dentro del modelo. Si algo se justifica después de usarse, se reordena.
+7. **Una sola notación, la menor posible.** Los resultados se escriben con los objetos del modelo (contrato, bono, salario, CE, Π). No se introduce un símbolo para luego esconderlo en otro, y antes de crear uno se busca una normalización o una palabra. (Jean, 2026-12-14)
 
 ## Formato de una ronda
 

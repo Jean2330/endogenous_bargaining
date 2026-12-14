@@ -1,0 +1,46 @@
+% 2026-12-14: el modelo completo en una pagina, con la menor notacion posible.
+% Propuesta para Jean antes de reescribir. Compilar: pdflatex archivo.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amsthm}
+\newtheorem*{theorem}{Theorem}
+\pagestyle{empty}
+
+\begin{document}
+
+\subsection*{The model}
+
+A principal (he) hires an agent (she). She chooses an effort $a$ that he does not see, at a cost $a^2/2$. Output is $y=a+\sigma\varepsilon$, with $\varepsilon$ standard normal. They agree on a salary $\alpha$ and a bonus rate $\beta$, and she is paid $\alpha+\beta y$. He is risk neutral and she has constant absolute risk aversion $\gamma$.
+
+Her salary cannot be lower than a minimum $w$, and the minimum is lower the wealthier she is. The contract is chosen by Nash bargaining: she has weight $\delta$, he has $1-\delta$, and both get zero if they do not agree.
+
+She chooses $a=\beta$. With $r:=\gamma\sigma^2$, her certainty equivalent and his expected profit are
+\[
+\mathrm{CE}=\alpha+\tfrac12(1-r)\beta^2,\qquad \Pi=\beta(1-\beta)-\alpha .
+\]
+So the contract maximizes $\mathrm{CE}^{\delta}\,\Pi^{1-\delta}$ subject to $\alpha\ge w$, and her share of the total is $\lambda:=\mathrm{CE}/(\mathrm{CE}+\Pi)$.
+
+\subsection*{What happens}
+
+Without the minimum they would set the bonus that maximizes the total, $\beta=1/(1+r)$, use the salary to split it, and she would get $\lambda=\delta$. That split respects the minimum when
+\[
+w\le w^*:=\frac{\delta}{2(1+r)}-\frac{1-r}{2(1+r)^2}.
+\]
+When $w>w^*$, the salary is stuck at $w$ and the only thing left to negotiate is the bonus.
+
+\begin{theorem}
+If $w>w^*$ and there is an agreement, the bonus lies between $1/2$ and $1/(1+r)$, her share exceeds $\delta$, and it is larger the higher $w$ is, that is, the poorer she is.
+\end{theorem}
+
+\begin{proof}
+With $\alpha=w$ we have $\mathrm{CE}=w+\frac12(1-r)\beta^2$ and $\Pi=\beta(1-\beta)-w$. In the variable $\beta^2$, $\mathrm{CE}$ is linear and $\Pi$ is concave, so the first-order condition is enough:
+\[
+\frac{\delta}{\mathrm{CE}}=\frac{(1-\delta)\,m}{\Pi},\qquad m:=\frac{2\beta-1}{(1-r)\beta},
+\qquad\text{that is,}\qquad \frac{\lambda}{1-\lambda}=\frac{\delta}{1-\delta}\cdot\frac1m .
+\]
+Here $m$ is what he gives up to leave her one unit better off. It equals one at $\beta=1/(1+r)$ and zero at $\beta=1/2$. At the first of these bonuses she holds more than $\delta$ of the total, so bargaining lowers her payoff by moving $\beta$ towards $1/2$. At $1/2$ lowering it further would give him nothing. The solution is between the two, so $m<1$ and $\lambda>\delta$. A higher $w$ raises $\mathrm{CE}$ and lowers $\Pi$ at every $\beta$, so the solution moves towards $1/2$, where $m$ is smaller. (If $r=1$ both bonuses equal $1/2$ and $\lambda=4w$.)
+\end{proof}
+
+The reason is that money can be taken from her only by moving the bonus away from the one that maximizes the total. Each unit she loses then gives him less than a unit, so they stop while her share is still above $\delta$.
+
+\end{document}
