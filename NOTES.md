@@ -163,3 +163,8 @@ Figure `fig:wealth_dynamics`) still has the old, wrong-signed version; only
 2. **El último párrafo de `app:lambda_dynamics` en `bargainigpower_draft.tex` es falso** ($\lambda'>0$ cuando $\beta^*>\tilde\beta$). Contraejemplo: $\nu=2$, $\kappa=6.8$, $b=0.8$, $\delta=0.1$. Sin corregir en el borrador.
 3. **Proposición 3.4 de la tesis (ergodicidad).** Con $W_{t+1}=W_t+\alpha+\beta y-c(a)$ y $\mathrm{CE}_t\ge\overline{\mathrm{CE}}\ge0$, la deriva es $\mathrm{CE}_t+\kappa\beta_t^2/2>0$: no puede haber distribución estacionaria con media finita. Los números de la tesis usan $\rho_W=0.85$, que no está en el modelo teórico.
 
+## 2026-12-14: cita de renegociación y prueba corta del teorema
+
+1. **`ohlendorf2008` está mal citado** en la observación sobre renegociación de `bargainigpower_draft.tex` (y en las versiones hasta v10). Trata riesgo moral repetido con agente neutral al riesgo. La referencia es Fudenberg y Tirole (1990), que falta en `repbib.bib`.
+2. **Prueba corta.** Con $\alpha=\underline w+\alpha_0$ y $\alpha_0\ge\beta b$, el conjunto de pagos no depende de la riqueza. Subir el piso equivale a mover el punto de desacuerdo en dirección de pendiente $-1$. La monotonía de $\lambda$ sale de la condición de Nash y de la concavidad de la frontera, sin casos por el signo de $M$.
+
